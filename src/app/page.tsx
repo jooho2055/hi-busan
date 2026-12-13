@@ -1,23 +1,57 @@
-export default function Home() {
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
+import Link from 'next/link';
+import { BrandLogo } from './brand-logo';
+
+export default async function Welcome({ searchParams }: PageProps<'/'>) {
+	const ko = (await searchParams).lang === 'ko';
+	const home = ko ? '/home?lang=ko' : '/home';
+	if ((await cookies()).has('hi-busan-visited')) redirect(home);
+
+	async function explore() {
+		'use server';
+		(await cookies()).set('hi-busan-visited', '1', {
+			path: '/',
+			maxAge: 365 * 24 * 60 * 60,
+			sameSite: 'lax',
+			httpOnly: true,
+		});
+		redirect(home);
+	}
+
 	return (
-		<main className='relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 pb-[15svh] text-center'>
-			<p className='text-xs font-bold tracking-[0.28em]'>BUSAN · SOUTH KOREA</p>
-			<h1 className='my-5 text-[clamp(3.5rem,14vw,10rem)] leading-none font-bold tracking-[-0.075em]'>
-				Hi Busan<span className='text-[#ed623c]'>.</span>
-			</h1>
-			<p className='text-lg' lang='ko'>
-				반가워요, 부산!
-			</p>
-			<svg
-				aria-hidden='true'
-				className='absolute bottom-0 -z-10 h-[30svh] w-full'
-				viewBox='0 0 1200 300'
-				preserveAspectRatio='none'
-			>
-				<path fill='#67d6da' d='M0 60 Q300 170 600 70 T1200 65 V300 H0Z' />
-				<path fill='#147ed2' d='M0 140 Q250 45 600 155 T1200 135 V300 H0Z' />
-				<path fill='#074ba1' d='M0 190 Q350 300 710 190 T1200 200 V300 H0Z' />
-			</svg>
+		<main className='welcome' lang={ko ? 'ko' : 'en'}>
+			<header>
+				<span className='brand'>
+					<BrandLogo />
+				</span>
+				<Link href={ko ? '/' : '/?lang=ko'} hrefLang={ko ? 'en' : 'ko'}>
+					{ko ? 'English' : '한국어'}
+				</Link>
+			</header>
+			<div className='welcome-copy'>
+				<p>{ko ? '대한민국' : 'South Korea'}</p>
+				<h1>
+					{ko ? (
+						<>
+							부산에 오신 걸<br />
+							환영해요.
+						</>
+					) : (
+						<>
+							Welcome to
+							<br />
+							Busan.
+						</>
+					)}
+				</h1>
+				<form action={explore}>
+					<button type='submit'>
+						{ko ? '부산 둘러보기' : 'Explore Busan'}{' '}
+						<span aria-hidden='true'>→</span>
+					</button>
+				</form>
+			</div>
 		</main>
 	);
 }

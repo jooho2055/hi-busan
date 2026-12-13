@@ -1,7 +1,295 @@
 @import 'tailwindcss';
-
 body {
+	background: #f8f8f5;
+	color: #162435;
 	font-family: 'Helvetica Neue', Arial, sans-serif;
-	background: #e9f7fc;
-	color: #073962;
+}
+.shell {
+	max-width: 54rem;
+	margin: auto;
+	min-height: 100svh;
+	background: white;
+	padding-bottom: 2rem;
+}
+header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 5%;
+	border-bottom: 1px solid #dde3e5;
+}
+header a,
+.back {
+	padding-block: 10px;
+}
+.brand-logo {
+	display: block;
+	width: clamp(8rem, 34vw, 10rem);
+	height: auto;
+}
+.back {
+	display: block;
+	margin: 0 5%;
+	color: #325270;
+}
+.copy {
+	padding: 1.3rem 5%;
+}
+.region {
+	color: #456079;
+	font-weight: 600;
+	margin-bottom: 0.4rem;
+}
+h1 {
+	font-size: clamp(2rem, 6vw, 3rem);
+	letter-spacing: -0.045em;
+	line-height: 1.08;
+	font-weight: 750;
+}
+h2 {
+	font-weight: 700;
+	font-size: 1.45rem;
+	line-height: 1.2;
+	margin: 1.6rem 0 0.7rem;
+}
+.photo {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 2.2;
+	object-fit: cover;
+}
+.intro {
+	margin: 0.75rem 0 1rem;
+}
+summary {
+	cursor: pointer;
+	background: #164dc7;
+	color: white;
+	font-weight: 700;
+	padding: 0.85rem 1rem;
+	border-radius: 0.6rem;
+}
+details p {
+	background: #f1f5fa;
+	padding: 1rem;
+	line-height: 1.6;
+}
+.cards {
+	display: grid;
+	gap: 1.8rem;
+	margin-top: 1.5rem;
+}
+.card .photo,
+.copy .photo {
+	border-radius: 0.65rem;
+}
+.card h2 {
+	margin: 0.65rem 0 0.25rem;
+}
+.card h2 span {
+	color: #164dc7;
+}
+.caption {
+	margin-top: 0.5rem;
+	font-weight: 600;
+}
+@media (min-width: 640px) {
+	.cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.card .photo {
+		aspect-ratio: 1.55;
+	}
+}
+.welcome {
+	min-height: 100svh;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	color: white;
+	background:
+		linear-gradient(
+			180deg,
+			rgba(4, 24, 43, 0.58),
+			transparent 34%,
+			rgba(3, 23, 40, 0.89) 100%
+		),
+		url('/places/cheongsapo.webp') center 48% / cover no-repeat,
+		#174867;
+}
+.welcome header {
+	border: 0;
+	padding-inline: clamp(1.4rem, 6vw, 6rem);
+}
+.welcome header a {
+	font-weight: 650;
+}
+.welcome .brand {
+	background: white;
+	padding: 0.45rem 0.65rem;
+	border-radius: 0.4rem;
+}
+.welcome-copy {
+	padding: 2rem clamp(1.4rem, 6vw, 6rem) max(7svh, env(safe-area-inset-bottom));
+}
+.welcome-copy p {
+	font-size: 0.86rem;
+	text-transform: uppercase;
+	letter-spacing: 0.2em;
+	font-weight: 750;
+}
+.welcome-copy h1 {
+	font-size: clamp(3.5rem, 10vw, 8rem);
+	line-height: 0.98;
+	letter-spacing: -0.055em;
+	margin: 0.65rem 0 1.65rem;
+}
+.welcome-copy button {
+	display: inline-flex;
+	align-items: center;
+	gap: 2.25rem;
+	background: white;
+	color: #12334a;
+	border-radius: 2rem;
+	padding: 1rem 1.45rem;
+	cursor: pointer;
+	font-weight: 750;
+}
+.picks {
+	display: flex;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	border-radius: 0.85rem;
+}
+.pick {
+	flex: 0 0 100%;
+	position: relative;
+	scroll-snap-align: start;
+	isolation: isolate;
+}
+.pick img {
+	width: 100%;
+	height: clamp(15rem, 43vw, 23rem);
+	object-fit: cover;
+}
+.pick span {
+	position: absolute;
+	inset: auto 0 0;
+	padding: 3rem 1.2rem 1.2rem;
+	background: linear-gradient(transparent, rgba(0, 18, 30, 0.9));
+	color: white;
+	font-weight: 750;
+	font-size: clamp(1.4rem, 4vw, 2rem);
+}
+.pick:focus-visible {
+	outline-offset: -4px;
+	outline: 4px solid #ffab56;
+}
+.hub {
+	color: #10182d;
+}
+.site-header {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	pointer-events: none;
+}
+.site-header header,
+.site-header nav {
+	background: white;
+	pointer-events: auto;
+}
+.site-header header {
+	position: relative;
+	z-index: 1;
+	border: 0;
+	padding: 0.25rem 4%;
+}
+.hub-menu[data-hidden='true']:not(:focus-within) {
+	transform: translateY(-100%);
+	pointer-events: none;
+	opacity: 0;
+}
+.hub-menu a[aria-current] {
+	text-decoration: underline;
+	text-underline-offset: 0.42em;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.hub-menu {
+		transition:
+			transform 0.16s ease-out,
+			opacity 0.16s ease-out;
+	}
+}
+.hub-menu {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0 4%;
+	border-bottom: 1px solid #dedfe3;
+	font-size: clamp(0.8rem, 3.6vw, 1rem);
+	font-weight: 600;
+}
+.hub-menu a {
+	padding: 0.95rem 0;
+	white-space: nowrap;
+}
+.hub-menu a:hover {
+	color: #205abb;
+}
+.picks-heading {
+	margin: 1rem 4% 0.5rem;
+
+	font-size: clamp(1.2rem, 4vw, 1.7rem);
+	letter-spacing: -0.035em;
+}
+.picks {
+	position: relative;
+	border-radius: 0;
+	gap: 0.5rem;
+	padding-inline: 3%;
+	scroll-padding-inline: 3%;
+	scrollbar-width: none;
+}
+.picks::after {
+	content: '';
+	flex: none;
+	width: 5%;
+}
+.pick {
+	flex-basis: 94%;
+	border-radius: 0.9rem;
+	overflow: hidden;
+}
+.pick img {
+	height: clamp(17rem, 86vw, 28rem);
+}
+.areas {
+	padding: 0 4%;
+}
+.areas h2 {
+	font-size: 1.35rem;
+}
+.areas div {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.65rem;
+}
+.areas a {
+	position: relative;
+	overflow: hidden;
+	border-radius: 0.8rem;
+}
+.areas img {
+	width: 100%;
+	aspect-ratio: 1.65;
+	object-fit: cover;
+}
+.areas span {
+	position: absolute;
+	inset: auto 0 0;
+	color: white;
+	background: linear-gradient(transparent, #102034cc);
+	padding: 1.5rem 0.8rem 0.6rem;
+	font-weight: bold;
 }
