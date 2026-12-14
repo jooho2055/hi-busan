@@ -3,7 +3,8 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { places } from '../../data/places';
-export function Picks({ ko }: { ko: boolean }) {
+import { copy, suffix, type Language } from '../../data/languages';
+export function Picks({ lang }: { lang: Language }) {
 	const track = useRef<HTMLDivElement>(null);
 	function stride(el: HTMLDivElement) {
 		return (
@@ -71,16 +72,14 @@ export function Picks({ ko }: { ko: boolean }) {
 		};
 	}, []);
 	return (
-		<section aria-label={ko ? '부산에서 해볼 일' : 'Busan picks'}>
-			<h1 className='picks-heading'>
-				{ko ? '처음 만나는 부산' : 'First time in Busan'}
-			</h1>
+		<section aria-label={copy[lang].first}>
+			<h1 className='picks-heading'>{copy[lang].first}</h1>
 			<div className='picks' ref={track}>
 				{places.map((place) => (
 					<Link
 						className='pick'
 						key={place.slug}
-						href={'/places/' + place.slug + (ko ? '?lang=ko' : '')}
+						href={'/places/' + place.slug + suffix(lang)}
 					>
 						<Image
 							src={'/places/' + place.featured + '.webp'}
@@ -88,7 +87,7 @@ export function Picks({ ko }: { ko: boolean }) {
 							width={451}
 							height={250}
 						/>
-						<span>{place.headline[ko ? 1 : 0]}</span>
+						<span>{place.headline[lang]}</span>
 					</Link>
 				))}
 			</div>

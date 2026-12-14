@@ -1,11 +1,13 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import Link from 'next/link';
+import { LanguagePicker } from './language-picker';
+import { readLanguage, copy, suffix } from '../data/languages';
 import { BrandLogo } from './brand-logo';
 
 export default async function Welcome({ searchParams }: PageProps<'/'>) {
-	const ko = (await searchParams).lang === 'ko';
-	const home = ko ? '/home?lang=ko' : '/home';
+	const lang = readLanguage((await searchParams).lang);
+	const t = copy[lang];
+	const home = '/home' + suffix(lang);
 	if ((await cookies()).has('hi-busan-visited')) redirect(home);
 
 	async function explore() {
@@ -20,35 +22,23 @@ export default async function Welcome({ searchParams }: PageProps<'/'>) {
 	}
 
 	return (
-		<main className='welcome' lang={ko ? 'ko' : 'en'}>
+		<main className='welcome' lang={lang}>
 			<header>
 				<span className='brand'>
 					<BrandLogo />
 				</span>
-				<Link href={ko ? '/' : '/?lang=ko'} hrefLang={ko ? 'en' : 'ko'}>
-					{ko ? 'English' : '한국어'}
-				</Link>
+				<LanguagePicker lang={lang} />
 			</header>
 			<div className='welcome-copy'>
-				<p>{ko ? '대한민국' : 'South Korea'}</p>
+				<p>{t.country}</p>
 				<h1>
-					{ko ? (
-						<>
-							부산에 오신 걸<br />
-							환영해요.
-						</>
-					) : (
-						<>
-							Welcome to
-							<br />
-							Busan.
-						</>
-					)}
+					{t.welcome}
+					<br />
+					{t.welcomeEnd}
 				</h1>
 				<form action={explore}>
 					<button type='submit'>
-						{ko ? '부산 둘러보기' : 'Explore Busan'}{' '}
-						<span aria-hidden='true'>→</span>
+						{t.explore} <span aria-hidden='true'>→</span>
 					</button>
 				</form>
 			</div>

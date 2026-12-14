@@ -217,8 +217,8 @@ details p {
 @media (prefers-reduced-motion: no-preference) {
 	.hub-menu {
 		transition:
-			transform 0.16s ease-out,
-			opacity 0.16s ease-out;
+			transform 0.32s ease-out,
+			opacity 0.32s ease-out;
 	}
 }
 .hub-menu {
@@ -292,4 +292,29 @@ details p {
 	background: linear-gradient(transparent, #102034cc);
 	padding: 1.5rem 0.8rem 0.6rem;
 	font-weight: bold;
+}
+
+.language-picker {
+	color: inherit;
+	background: transparent;
+	max-width: 10rem;
+	min-height: 44px;
+	font: inherit;
+	cursor: pointer;
+}
+.language-picker option {
+	color: #162435;
+	background: white;
+}
+.blueline-link {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	background: #183c40;
+	color: white;
+	font-weight: 700;
+	margin: 0.8rem 0;
+	padding: 1rem;
+	border-radius: 0.7rem;
 }

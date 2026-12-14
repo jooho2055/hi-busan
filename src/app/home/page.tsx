@@ -2,24 +2,26 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Picks } from './picks';
 import { SiteHeader } from '../site-header';
+import { readLanguage, copy } from '../../data/languages';
+import { places } from '../../data/places';
 export default async function Home({ searchParams }: PageProps<'/home'>) {
-	const ko = (await searchParams).lang === 'ko';
+	const lang = readLanguage((await searchParams).lang);
 	return (
-		<main className='shell hub' lang={ko ? 'ko' : 'en'}>
-			<SiteHeader ko={ko} path='/home' />
-			<Picks ko={ko} />
+		<main className='shell hub' lang={lang}>
+			<SiteHeader lang={lang} path='/home' />
+			<Picks lang={lang} />
 			<section className='areas'>
-				<h2>{ko ? '지역별로 둘러보기' : 'Explore by area'}</h2>
+				<h2>{copy[lang].areas}</h2>
 				<div>
 					{[
 						['Haeundae', '해운대', 'cheongsapo'],
 						['Suyeong', '수영', 'gwangalli'],
-					].map(([en, kr, id]) => (
+					].map(([en, , id]) => (
 						<Link
 							key={en}
 							href={{
 								pathname: '/places',
-								query: { area: en, ...(ko ? { lang: 'ko' } : {}) },
+								query: { area: en, ...(lang === 'en' ? {} : { lang }) },
 							}}
 						>
 							<Image
@@ -28,7 +30,7 @@ export default async function Home({ searchParams }: PageProps<'/home'>) {
 								width={504}
 								height={332}
 							/>
-							<span>{ko ? kr : en}</span>
+							<span>{places.find((p) => p.slug === id)?.region[lang]}</span>
 						</Link>
 					))}
 				</div>
@@ -42,11 +44,15 @@ export default async function Home({ searchParams }: PageProps<'/home'>) {
 						'Haedong Yonggungsa by the sea',
 						'바닷가의 해동용궁사',
 					],
-				].map(([id, en, kr]) => (
+				].map(([id]) => (
 					<Image
 						key={id}
 						src={'/places/' + id + '.webp'}
-						alt={ko ? kr : en}
+						alt={
+							places.find(
+								(p) => p.slug === (id === 'walk' ? 'cheongsapo' : id),
+							)?.title[lang] ?? ''
+						}
 						width={504}
 						height={332}
 						sizes='(max-width: 864px) 92vw, 795px'

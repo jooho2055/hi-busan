@@ -1,4 +1,6 @@
 'use client';
+import { LanguagePicker } from './language-picker';
+import { copy, suffix, type Language } from '../data/languages';
 import Link from 'next/link';
 import { BrandLogo } from './brand-logo';
 import { useEffect, useState } from 'react';
@@ -8,56 +10,51 @@ const menus = [
 	{ en: 'Itineraries', ko: '여행 코스', view: 'itineraries' },
 	{ en: 'Transit', ko: '교통', view: 'transit' },
 	{ en: 'Travel Tips', ko: '여행 팁', view: 'tips' },
-];
+] as const;
 
 export function SiteHeader({
 	path,
-	ko,
+	lang,
 	view,
-	area,
 }: {
 	path: string;
-	ko: boolean;
+	lang: Language;
 	view?: string;
 	area?: string;
 }) {
 	const [hidden, setHidden] = useState(false);
 	useEffect(() => {
-		let previous = window.scrollY;
+		let anchor = window.scrollY;
+		let collapsed = false;
 		function onScroll() {
 			const limit =
 				document.documentElement.scrollHeight -
 				document.documentElement.clientHeight;
 			const y = Math.max(0, Math.min(window.scrollY, limit));
-			if (y === 0 || Math.abs(y - previous) >= 6) {
-				setHidden(y > 6 && y > previous);
-				previous = y;
+			anchor = collapsed ? Math.max(anchor, y) : Math.min(anchor, y);
+			const next = collapsed
+				? y > 12 && anchor - y < 42
+				: y > 90 && y - anchor >= 80;
+			if (next !== collapsed) {
+				collapsed = next;
+				anchor = y;
+				setHidden(next);
 			}
 		}
 		window.addEventListener('scroll', onScroll, { passive: true });
 		return () => window.removeEventListener('scroll', onScroll);
 	}, []);
-	const languageQuery = {
-		...(view ? { view } : {}),
-		...(area ? { area } : {}),
-		...(ko ? {} : { lang: 'ko' }),
-	};
+
 	return (
 		<div className='site-header'>
 			<header>
-				<Link href={ko ? '/home?lang=ko' : '/home'} className='brand'>
+				<Link href={'/home' + suffix(lang)} className='brand'>
 					<BrandLogo />
 				</Link>
-				<Link
-					scroll={false}
-					href={{ pathname: path, query: languageQuery }}
-					hrefLang={ko ? 'en' : 'ko'}
-				>
-					{ko ? 'English' : '한국어'}
-				</Link>
+				<LanguagePicker lang={lang} />
 			</header>
 			<nav
-				aria-label={ko ? '여행 메뉴' : 'Travel menu'}
+				aria-label={copy[lang].travelMenu}
 				className='hub-menu'
 				data-hidden={hidden}
 			>
@@ -73,11 +70,11 @@ export function SiteHeader({
 							pathname: '/places',
 							query: {
 								...(menu.view ? { view: menu.view } : {}),
-								...(ko ? { lang: 'ko' } : {}),
+								...(lang === 'en' ? {} : { lang }),
 							},
 						}}
 					>
-						{ko ? menu.ko : menu.en}
+						{copy[lang][menu.view || 'places']}
 					</Link>
 				))}
 			</nav>
