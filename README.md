@@ -1,34 +1,19 @@
 # Hi Busan
 
-Hi Busan is a mobile travel guide in development for people visiting Busan, South Korea. A traveler spending an afternoon by the sea should be able to pick a neighborhood, find a place to eat or explore, and open its location on a map. Guides will pair English and Korean place names so visitors can match what they read on their phones to signs on the street.
+Hi Busan is a mobile travel guide for people visiting Busan, South Korea. It helps travelers discover places to visit, find food and itineraries, and work out how to get around. The first guides focus on Haeundae, Cheongsapo, and Songjeong.
 
-## Current status
+## What's in the prototype
 
-The repository runs a local welcome page. The first working guide is the next development milestone. English will be the default language, with Korean supported from the first guide.
+- A welcome screen, a discovery home with featured places, and five menus for places, food, itineraries, transit, and travel tips.
+- English by default, with Korean, Japanese, Traditional Chinese (Taiwan), and Simplified Chinese available. Place pages show the Korean name so travelers can match it to signs.
+- An interactive Beach Train map with Mipo, Cheongsapo, and Songjeong stations. Choose a station to read its access guide and see a walking route from your current location or a manually selected starting station.
+- A TAGO bus arrival integration for the Cheongsapo-bound Haeundae-gu 2 village bus at Jangsan. The integration requires a local API key. An actual arrival response for this route remains to be verified.
 
-## The first guide
-
-Initial coverage will focus on Haeundae, Cheongsapo and Songjeong. Development starts with one verified place and a short journey through the app:
-
-1. Open the discovery home on a phone and choose a place.
-2. Read its description, local name, address and practical tips. Switch languages while staying on the same place.
-3. Open the location in a map, then return to the guide.
-
-For a place in Cheongsapo, useful arrival details might include a photo showing where to transfer from the subway to a village bus at Jangsan Station. Other guides might pair a beach visit with a nearby café or a coastal walk. Photos, translations and directions will be checked before publication.
-
-## Release plan
-
-| Stage | Deliverable |
-| --- | --- |
-| First working version | A mobile home, one bilingual place page and a verified map link tested on a phone. |
-| Regional guide | Browse attractions, restaurants and cafés across the first three areas. Open and share a place directly. |
-| Feature candidates | Saved places, seasonal events, suggested itineraries and transit information. Scope will depend on usefulness and how reliably the information can be maintained. |
-| Public beta | A responsive progressive web app (PWA), with home-screen installation tested on iPhone and Android. |
-| Longer term | Expand across Busan and explore Japanese and Traditional Chinese editions and partnerships with local businesses and tourism organizations. |
+The map uses Leaflet and OpenStreetMap data. When travelers allow browser location access, Hi Busan sends the starting coordinates through its server to FOSSGIS OSRM for walking directions. The separate TAGO arrival lookup uses stop and route IDs. Prototype photos include AI-generated placeholders. [OpenStreetMap attribution](https://www.openstreetmap.org/copyright) · [FOSSGIS routing service](https://routing.openstreetmap.de/about.html) · [TAGO bus arrival API](https://www.data.go.kr/data/15098530/openapi.do)
 
 ## Run locally
 
-The project uses Next.js App Router, React, TypeScript and Tailwind CSS. Use Node.js 24 and npm. For a fresh checkout:
+The project uses Next.js App Router, React, TypeScript, and Tailwind CSS. Use Node.js 24 and npm.
 
 ```sh
 git clone https://github.com/jooho2055/hi-busan.git
@@ -37,9 +22,24 @@ npm ci
 npm run dev
 ```
 
-For an existing checkout with dependencies installed, run `npm run dev` from the project folder. Open [the local site](http://127.0.0.1:3000). Press Control+C in the terminal to stop the server.
+Open the [welcome screen](http://127.0.0.1:3000), the [discovery home](http://127.0.0.1:3000/home), or the [Beach Train station guide](http://127.0.0.1:3000/blueline). Use HTTPS to test browser geolocation from a phone. The station guide also offers a manual starting point for previews over a local Wi-Fi HTTP address.
 
-The current home page lives in [src/app/page.tsx](src/app/page.tsx). The [root layout](src/app/layout.tsx) defines the shared page structure, and [globals.css](src/app/globals.css) contains the global styles.
+To enable bus arrivals, request access to the TAGO bus arrival API on the public data portal. Put the decoded service key in `.env.local` at the project root and restart the server. Keep the key in this local file.
+
+```dotenv
+TAGO_ARRIVAL_API_KEY=your_decoded_service_key
+```
+
+In the Beach Train guide, select **Cheongsapo → Public transit → Check bus arrivals**. [Request TAGO API access](https://www.data.go.kr/data/15098530/openapi.do)
+
+## Release plan
+
+| Stage | Deliverable |
+| --- | --- |
+| Prototype validation | Verify the Jangsan boarding direction on site, check live TAGO arrivals, and test location and map readability on an iPhone. |
+| Regional guide | Expand verified attractions, restaurants, and itineraries across Haeundae, Cheongsapo, and Songjeong. |
+| Public beta | Review photography and translations, confirm requirements for public GPS guidance, and test PWA installation on iPhone and Android. |
+| Longer term | Expand coverage across Busan and evaluate saved places, seasonal events, and collaboration with local businesses and tourism organizations. |
 
 ## Check a change
 
@@ -47,5 +47,5 @@ The current home page lives in [src/app/page.tsx](src/app/page.tsx). The [root l
 npm run format:check
 npm run lint
 npm run typecheck
-npm run build
+npm run build -- --webpack
 ```
