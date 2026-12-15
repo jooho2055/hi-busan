@@ -246,10 +246,10 @@ export function StationPlanner({ lang }: { lang: Language }) {
 				)}
 				<div className='station-access'>
 					<h3>{mode === 'bus' ? transfer.name[lang] : t.bus[lang]}</h3>
-					<p>{mode === 'bus' ? transfer.ride[lang] : station.guide[lang]}</p>
 					{mode === 'bus' && station.id === 'cheongsapo' && (
 						<BusArrivals lang={lang} />
 					)}
+					<p>{mode === 'bus' ? transfer.ride[lang] : station.guide[lang]}</p>
 					<a href='https://www.bluelinepark.com/mapList.do'>
 						{t.operator[lang]} ↗
 					</a>

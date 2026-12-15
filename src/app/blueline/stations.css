@@ -287,19 +287,132 @@
 }
 
 .bus-arrivals {
-	margin-block: 0.65rem 0.15rem;
-	color: #285a54;
-	font-size: 0.88rem;
+	container-type: inline-size;
+	margin: 0.7rem 0 0.9rem;
+	padding: 0.85rem;
+	background: white;
+	border: 1px solid #dbe2e8;
+	border-radius: 1.15rem;
+	box-shadow:
+		0 5px 16px #10244210,
+		0 2px 4px #10244206;
+	color: #101d34;
+}
+.bus-arrivals-heading {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+.bus-type {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	border-radius: 2rem;
+	background: #147840;
+	color: white;
+	font-size: 0.8rem;
+	font-weight: 700;
+	padding: 0.25rem 0.6rem;
+}
+.bus-arrivals h4 {
+	font-weight: 800;
+	font-size: 1.65rem;
+	line-height: 1.2;
+	margin: 0.4rem 0 0.1rem;
+	letter-spacing: -0.04em;
+}
+.station-access .bus-arrivals p {
+	font-size: 0.92rem;
+	color: #425064;
 }
 .bus-arrivals button {
-	min-height: 44px;
-	padding-inline: 0.8rem;
-	border: 1px solid #b8d1c8;
-	border-radius: 0.65rem;
-	background: #edf3f1;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	margin-top: -0.5rem;
 	cursor: pointer;
+	border-radius: 50%;
+}
+.bus-arrivals button:hover {
+	background: #f2f5f8;
+}
+.bus-arrivals button:disabled {
+	opacity: 0.5;
+}
+.bus-arrivals ol {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.5rem;
+	margin-top: 0.9rem;
+}
+.bus-arrivals li {
+	background: #eff3f8;
+	color: #112344;
+	border-radius: 0.85rem;
+	padding: 0.8rem 3cqi;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 0.3rem;
+}
+.bus-arrivals li:first-child {
+	background: #dcf8eb;
+	color: #004d40;
+}
+.bus-arrivals li:only-child {
+	grid-column: 1/-1;
+}
+.bus-arrivals li span {
 	font-weight: 700;
+	font-size: clamp(0.77rem, 4.5cqi, 0.94rem);
+}
+.bus-arrivals strong {
+	display: block;
+	font-size: clamp(1.45rem, 11.8cqi, 2.65rem);
+	font-weight: 800;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.045em;
+	line-height: 1.22;
+}
+.bus-arrivals .bus-due {
+	font-size: clamp(1rem, 6cqi, 1.35rem);
+	line-height: 1.5;
+}
+.bus-arrivals small {
+	display: block;
+	font-size: 0.81rem;
+	margin-top: 0.22rem;
+}
+.bus-arrivals time {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	font-size: 0.77rem;
+	color: #506076;
+	margin-top: 0.8rem;
+	border-top: 1px solid #e5e9ef;
+	padding-top: 0.65rem;
+}
+.bus-arrivals time[data-live='true']::before {
+	content: '';
+	width: 0.48rem;
+	height: 0.48rem;
+	border-radius: 50%;
+	background: #18995b;
 }
 .bus-arrivals [role='status']:not(:empty) {
-	margin-top: 0.4rem;
+	margin-top: 0.75rem;
+	padding: 0.8rem;
+	border-radius: 0.75rem;
+	background: #eff3f8;
+	font-size: 0.9rem;
+}
+.bus-arrivals li[data-stale='true'] {
+	background: #fff3dc;
+	color: #764704;
+}
+.bus-arrivals .bus-due {
+	overflow-wrap: anywhere;
+	text-wrap: balance;
 }

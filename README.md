@@ -7,9 +7,9 @@ Hi Busan is a mobile travel guide for people visiting Busan, South Korea. It hel
 - A welcome screen, a discovery home with featured places, and five menus for places, food, itineraries, transit, and travel tips.
 - English by default, with Korean, Japanese, Traditional Chinese (Taiwan), and Simplified Chinese available. Place pages show the Korean name so travelers can match it to signs.
 - An interactive Beach Train map with Mipo, Cheongsapo, and Songjeong stations. Choose a station to read its access guide and see a walking route from your current location or a manually selected starting station.
-- A TAGO bus arrival integration for the Cheongsapo-bound Haeundae-gu 2 village bus at Jangsan. The integration requires a local API key. An actual arrival response for this route remains to be verified.
+- Busan BIMS arrival estimates for the Cheongsapo-bound Haeundae-gu 2 village bus at Jangsan. The panel checks every 20 seconds while visible and shows reported minutes, stops remaining and vehicle numbers. After two minutes without a change, it flags the estimate as delayed. An empty prediction list does not establish that service has ended. “Checked” shows the last successful lookup time.
 
-The map uses Leaflet and OpenStreetMap data. When travelers allow browser location access, Hi Busan sends the starting coordinates through its server to FOSSGIS OSRM for walking directions. The separate TAGO arrival lookup uses stop and route IDs. Prototype photos include AI-generated placeholders. [OpenStreetMap attribution](https://www.openstreetmap.org/copyright) · [FOSSGIS routing service](https://routing.openstreetmap.de/about.html) · [TAGO bus arrival API](https://www.data.go.kr/data/15098530/openapi.do)
+The map uses Leaflet and OpenStreetMap data. When travelers allow browser location access, Hi Busan sends the starting coordinates through its server to FOSSGIS OSRM for walking directions. The separate Busan BIMS arrival lookup uses stop and route IDs. Prototype photos include AI-generated placeholders. [OpenStreetMap attribution](https://www.openstreetmap.org/copyright) · [FOSSGIS routing service](https://routing.openstreetmap.de/about.html) · [Busan BIMS bus arrival API](https://www.data.go.kr/data/15092750/openapi.do)
 
 ## Run locally
 
@@ -24,19 +24,19 @@ npm run dev
 
 Open the [welcome screen](http://127.0.0.1:3000), the [discovery home](http://127.0.0.1:3000/home), or the [Beach Train station guide](http://127.0.0.1:3000/blueline). Use HTTPS to test browser geolocation from a phone. The station guide also offers a manual starting point for previews over a local Wi-Fi HTTP address.
 
-To enable bus arrivals, request access to the TAGO bus arrival API on the public data portal. Put the decoded service key in `.env.local` at the project root and restart the server. Keep the key in this local file.
+To enable bus arrivals, request access to the Busan BIMS bus arrival API on the public data portal. Put the decoded service key in `.env.local` at the project root and restart the server. Keep the key in this local file. Existing installations can use the previous TAGO_ARRIVAL_API_KEY variable for the shared data.go.kr key with BIMS access. The app only queries BIMS.
 
 ```dotenv
-TAGO_ARRIVAL_API_KEY=your_decoded_service_key
+BIMS_API_KEY=your_decoded_service_key
 ```
 
-In the Beach Train guide, select **Cheongsapo → Public transit → Check bus arrivals**. [Request TAGO API access](https://www.data.go.kr/data/15098530/openapi.do)
+Run `node --test tests/arrival-clock.test.mjs` to check BIMS parsing and display states. In the Beach Train guide, select **Cheongsapo → Public transit** to see arrivals. [Request Busan BIMS API access](https://www.data.go.kr/data/15092750/openapi.do)
 
 ## Release plan
 
 | Stage | Deliverable |
 | --- | --- |
-| Prototype validation | Verify the Jangsan boarding direction on site, check live TAGO arrivals, and test location and map readability on an iPhone. |
+| Prototype validation | Verify the Jangsan boarding direction on site, compare Busan BIMS predictions with actual bus arrivals, and test location and map readability on an iPhone. |
 | Regional guide | Expand verified attractions, restaurants, and itineraries across Haeundae, Cheongsapo, and Songjeong. |
 | Public beta | Review photography and translations, confirm requirements for public GPS guidance, and test PWA installation on iPhone and Android. |
 | Longer term | Expand coverage across Busan and evaluate saved places, seasonal events, and collaboration with local businesses and tourism organizations. |

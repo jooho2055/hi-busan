@@ -1,43 +1,24 @@
+import { readBims, stop } from './bims';
+
 export async function GET() {
-	const key = process.env.TAGO_ARRIVAL_API_KEY;
+	// Existing installations use the same data.go.kr key under its earlier name.
+	const key = process.env.BIMS_API_KEY || process.env.TAGO_ARRIVAL_API_KEY;
 	if (!key) return Response.json({ state: 'unconfigured' }, { status: 503 });
-
 	const url = new URL(
-		'https://apis.data.go.kr/1613000/ArvlInfoInqireService/getSttnAcctoSpcifyRouteBusArvlPrearngeInfoList',
+		'https://apis.data.go.kr/6260000/BusanBIMS/busStopArrByBstopidLineid',
 	);
-	url.search = new URLSearchParams({
-		serviceKey: key,
-		cityCode: '21',
-		nodeId: 'BSB186130103',
-		routeId: 'BSB5290902000',
-		_type: 'json',
-		numOfRows: '10',
-	}).toString();
-
+	url.search = new URLSearchParams({ serviceKey: key, ...stop }).toString();
 	try {
 		const response = await fetch(url, {
 			signal: AbortSignal.timeout(8000),
-			next: { revalidate: 20 },
+			cache: 'no-store',
+			redirect: 'error',
 		});
 		if (!response.ok) throw new Error('Arrival service unavailable');
-		const { response: data } = await response.json();
-		if (String(data?.header?.resultCode).padStart(2, '0') !== '00')
-			throw new Error('Arrival request failed');
-		const item = data.body?.items?.item;
-		const rows = Array.isArray(item) ? item : item ? [item] : [];
-		const minutes = rows
-			.filter(
-				(row) =>
-					row.nodeid === 'BSB186130103' &&
-					row.routeid === 'BSB5290902000' &&
-					(typeof row.arrtime === 'number' || /^\d+$/.test(row.arrtime)),
-			)
-			.map((row) => Number(row.arrtime))
-			.filter((seconds) => Number.isFinite(seconds) && seconds >= 0)
-			.sort((first, second) => first - second)
-			.slice(0, 2)
-			.map((seconds) => Math.ceil(seconds / 60));
-		return Response.json({ state: 'ok', minutes });
+		return Response.json(
+			{ state: 'ok', source: 'BIMS', arrivals: readBims(await response.text()) },
+			{ headers: { 'Cache-Control': 'no-store' } },
+		);
 	} catch {
 		return Response.json({ state: 'unavailable' }, { status: 502 });
 	}
