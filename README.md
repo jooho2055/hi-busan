@@ -9,7 +9,7 @@ Hi Busan is a mobile travel guide for people visiting Busan, South Korea. It hel
 - An interactive Beach Train map with Mipo, Cheongsapo, and Songjeong stations. Choose a station to read its access guide and see a walking route from your current location or a manually selected starting station.
 - Busan BIMS arrival estimates for the Cheongsapo-bound Haeundae-gu 2 village bus at Jangsan. The panel checks every 20 seconds while visible and shows reported minutes, stops remaining and vehicle numbers. After two minutes without a change, it flags the estimate as delayed. An empty prediction list does not establish that service has ended. “Checked” shows the last successful lookup time.
 
-The map uses Leaflet and OpenStreetMap data. When travelers allow browser location access, Hi Busan sends the starting coordinates through its server to FOSSGIS OSRM for walking directions. The separate Busan BIMS arrival lookup uses stop and route IDs. Prototype photos include AI-generated placeholders. [OpenStreetMap attribution](https://www.openstreetmap.org/copyright) · [FOSSGIS routing service](https://routing.openstreetmap.de/about.html) · [Busan BIMS bus arrival API](https://www.data.go.kr/data/15092750/openapi.do)
+The station guide uses NAVER Dynamic Map. The Beach Train line is derived from OpenStreetMap. If the map client ID is missing or NAVER fails to load or authorize the site, the guide falls back to Leaflet and OpenStreetMap. When travelers allow browser location access, Hi Busan sends the starting coordinates through its server to FOSSGIS OSRM for walking directions. The separate Busan BIMS arrival lookup uses stop and route IDs. Prototype photos include AI-generated placeholders. [OpenStreetMap attribution](https://www.openstreetmap.org/copyright) · [FOSSGIS routing service](https://routing.openstreetmap.de/about.html) · [Busan BIMS bus arrival API](https://www.data.go.kr/data/15092750/openapi.do)
 
 ## Run locally
 
@@ -22,7 +22,13 @@ npm ci
 npm run dev
 ```
 
-Open the [welcome screen](http://127.0.0.1:3000), the [discovery home](http://127.0.0.1:3000/home), or the [Beach Train station guide](http://127.0.0.1:3000/blueline). Use HTTPS to test browser geolocation from a phone. The station guide also offers a manual starting point for previews over a local Wi-Fi HTTP address.
+Open the [welcome screen](http://localhost:3000), the [discovery home](http://localhost:3000/home), or the [Beach Train station guide](http://localhost:3000/blueline). Use HTTPS to test browser geolocation from a phone. The station guide also offers a manual starting point for previews over a local Wi-Fi HTTP address.
+
+To enable NAVER Maps, select Dynamic Map in NAVER Cloud and register the web origin you use for development (`http://localhost` for the links above). Add the public client ID to `.env.local` and restart the dev server. Never use the client secret here. Station labels follow the language picker immediately. Reload the page to update the base map language.
+
+```dotenv
+NEXT_PUBLIC_NAVER_MAP_CLIENT_ID=your_public_client_id
+```
 
 To enable bus arrivals, request access to the Busan BIMS bus arrival API on the public data portal. Put the decoded service key in `.env.local` at the project root and restart the server. Keep the key in this local file. Existing installations can use the previous TAGO_ARRIVAL_API_KEY variable for the shared data.go.kr key with BIMS access. The app only queries BIMS.
 

@@ -78,10 +78,42 @@
 	z-index: 0;
 }
 .station-loading {
-	background: #dcebed url('/maps/blueline.svg') center / cover;
+	background: #dcebed;
+}
+.station-map .naver-pin,
+.station-map .naver-origin {
+	position: relative;
+	width: 18px;
+	height: 18px;
+	box-sizing: border-box;
+}
+.station-map .naver-origin {
+	border-radius: 50%;
+	border: 3px solid white;
+	background: #196ac9;
+	box-shadow: 0 0 0 5px #196ac933;
+}
+.naver-pin .station-label {
+	position: absolute;
+	left: 50%;
+	bottom: 23px;
+	transform: translateX(-50%);
+	white-space: nowrap;
+	cursor: pointer;
+}
+.compact-pins .naver-pin[data-station='mipo'] .station-label {
+	bottom: 50%;
+	left: auto;
+	right: 23px;
+	transform: translateY(50%);
+}
+.station-map .naver-pin.active .station-label {
+	background: #a83924;
+	color: white;
 }
 .map-overview {
 	position: absolute;
+	z-index: 1;
 	top: 10px;
 	left: 10px;
 	min-height: 40px;
@@ -282,7 +314,7 @@
 		min-height: 8rem;
 	}
 	.station-map {
-		height: clamp(15rem, 35svh, 23rem);
+		height: clamp(18rem, 38svh, 23rem);
 	}
 }
 
