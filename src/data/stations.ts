@@ -1,3 +1,4 @@
+import { jangsanBoarding } from './haeundae-2-stops';
 import type { Language } from './languages';
 
 export type Point = [latitude: number, longitude: number];
@@ -313,7 +314,7 @@ export const transfers = {
 		),
 	},
 	cheongsapo: {
-		point: [35.1696375, 129.1767392] as Point,
+		point: jangsanBoarding,
 		name: localized(
 			'Jangsan bus stop',
 			'장산역 버스정류장',

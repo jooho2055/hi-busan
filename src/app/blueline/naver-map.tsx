@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { LiveBuses } from './live-buses';
 import { haeundaeTwo } from '../../data/haeundae-2';
 import { beachTrainLine } from '../../data/beach-train-line';
@@ -54,7 +54,10 @@ export default function NaverMap({
 	const canvas = useRef<HTMLDivElement>(null);
 	const mapRef = useRef<naver.maps.Map | null>(null);
 	const [selectedBus, setSelectedBus] = useState('');
-	const overview = useRef(true);
+	const view = useRef<'overview' | 'walk' | 'explore'>('overview');
+	const explore = useCallback(() => {
+		view.current = 'explore';
+	}, []);
 
 	useEffect(() => {
 		const el = canvas.current;
@@ -136,11 +139,25 @@ export default function NaverMap({
 		const region = route
 			? [...route.line, station.point, ...(start ? [start] : [])]
 			: undefined;
-		overview.current = !route;
+		view.current = route ? 'walk' : 'overview';
 		const observer = new ResizeObserver(() => {
 			if (!naver.maps) return;
 			map.autoResize();
-			fit(map, overview.current ? (showBuses ? busRegion : undefined) : region);
+			// A change in the live panel height must not undo a stop selection.
+			if (view.current === 'explore') return;
+			if (view.current === 'walk' && showBuses && route && route.meters <= 20) {
+				map.setZoom(19, false);
+				map.panTo(coordinate(route.line[route.line.length - 1]));
+				return;
+			}
+			fit(
+				map,
+				view.current === 'overview'
+					? showBuses
+						? busRegion
+						: undefined
+					: region,
+			);
 		});
 		observer.observe(el);
 		return () => {
@@ -190,7 +207,7 @@ export default function NaverMap({
 				className='map-overview'
 				onClick={() => {
 					setSelectedBus('');
-					overview.current = true;
+					view.current = 'overview';
 					if (naver.maps && mapRef.current)
 						fit(mapRef.current, showBuses ? busRegion : undefined);
 				}}
@@ -199,6 +216,7 @@ export default function NaverMap({
 			</button>
 			{showBuses && (
 				<LiveBuses
+					onExplore={explore}
 					selected={selectedBus}
 					setSelected={setSelectedBus}
 					lang={lang}

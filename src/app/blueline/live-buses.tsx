@@ -4,6 +4,7 @@ import { BusStops } from './bus-stops';
 import { drawBus } from './bus-model';
 import { makeRoute, updateTrack, type Track } from './bus-motion';
 import { haeundaeTwo, stopVertices } from '../../data/haeundae-2';
+import { villageStops } from '../../data/haeundae-2-stops';
 import { stationText as t } from '../../data/stations';
 import type { Bus } from '../api/bus-positions/positions';
 
@@ -54,7 +55,7 @@ function useLabelOffsets(mapRef: MapRef, buses: Bus[]) {
 	return offsets;
 }
 
-const route = makeRoute(haeundaeTwo, stopVertices);
+const route = makeRoute(haeundaeTwo, stopVertices, villageStops);
 type Snapshot = { tracks: Track[]; now: number; received: number };
 type VisibleBus = Bus & { track: Track; estimated: boolean; clockOffset: number };
 function usePositions() {
@@ -263,11 +264,13 @@ function BusPin({
 }
 
 export function LiveBuses({
+	onExplore,
 	lang,
 	mapRef,
 	selected,
 	setSelected,
 }: {
+	onExplore: () => void;
 	lang: Language;
 	mapRef: MapRef;
 	selected: string;
@@ -291,11 +294,13 @@ export function LiveBuses({
 	const follow = useRef(false);
 	const explore = useCallback(() => {
 		follow.current = false;
-	}, []);
+		onExplore();
+	}, [onExplore]);
 	const activeId = active?.vehicle;
 	useEffect(() => {
 		const map = mapRef.current;
 		if (!activeId || !map || !naver.maps) return;
+		onExplore();
 		follow.current = true;
 		map.setZoom(16, false);
 		const drag = naver.maps.Event.addListener(map, 'dragstart', () => {
@@ -304,7 +309,7 @@ export function LiveBuses({
 		return () => {
 			if (naver.maps) naver.maps.Event.removeListener(drag);
 		};
-	}, [activeId, mapRef]);
+	}, [activeId, mapRef, onExplore]);
 	useEffect(() => {
 		const map = mapRef.current;
 		if (!active || !map || !naver.maps || !follow.current) return;
@@ -323,7 +328,7 @@ export function LiveBuses({
 	function overview() {
 		const map = mapRef.current;
 		if (!map || !naver.maps) return;
-		follow.current = false;
+		explore();
 		map.fitBounds(
 			haeundaeTwo.map((point) => new naver.maps.LatLng(...point)),
 			{ left: 42, right: 55, top: 60, bottom: 44 },

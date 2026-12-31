@@ -16,6 +16,15 @@ const StationMap = dynamic(() => import('./station-map'), {
 	ssr: false,
 	loading: () => <div className='station-map station-loading' />,
 });
+// Exit 5 and the boarding area share a sidewalk. Avoid a routing request
+// that would round this short walk down to zero or snap it to the road.
+const jangsanWalk: WalkRoute = {
+	line: [starts[0].point, transfers.cheongsapo.point],
+	meters: 12,
+	minutes: 1,
+	steps: [],
+};
+
 type Origin = { point: Point; index: number | null };
 type Result = { key: string; data?: WalkRoute; error?: 'error' | 'range' };
 export function StationPlanner({ lang }: { lang: Language }) {
@@ -41,10 +50,15 @@ export function StationPlanner({ lang }: { lang: Language }) {
 	const selectStation = useCallback((next: Station) => setStation(next), []);
 	const transfer = transfers[station.id];
 	const key = [station.id, origin?.point.join(','), mode, attempt].join('/');
-	const shown = result?.key === key ? result : null;
+	const exitWalk = origin?.index === 0 && mode === 'bus' && station.id === 'cheongsapo';
+	const shown = exitWalk
+		? { data: jangsanWalk, error: undefined }
+		: result?.key === key
+			? result
+			: null;
 	const route = shown?.data ?? null;
 	useEffect(() => {
-		if (!origin) return;
+		if (!origin || exitWalk) return;
 		const controller = new AbortController();
 		async function load() {
 			try {
@@ -78,7 +92,7 @@ export function StationPlanner({ lang }: { lang: Language }) {
 		}
 		void load();
 		return () => controller.abort();
-	}, [origin, station.id, mode, key]);
+	}, [origin, station.id, mode, key, exitWalk]);
 	function locate() {
 		stopLocation();
 		setOrigin(null);

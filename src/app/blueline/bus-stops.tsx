@@ -20,7 +20,7 @@ export function BusStops({
 			if (!map || !naver.maps) return;
 			onExplore();
 			setIndex(i);
-			map.setZoom(Math.max(map.getZoom(), 17), false);
+			map.setZoom(Math.max(map.getZoom(), 19), false);
 			map.panTo(new naver.maps.LatLng(...villageStops[i].point));
 		},
 		[mapRef, onExplore],

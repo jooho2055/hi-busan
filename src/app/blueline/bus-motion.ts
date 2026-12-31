@@ -13,7 +13,7 @@ function between(a: Point, b: Point, k: number): Point {
 
 // Distances increase from Cheongsapo through the turnaround and back.
 // The stop sequence disambiguates overlapping outbound and inbound roads.
-export function makeRoute(line: Point[], stops: number[]) {
+export function makeRoute(line: Point[], stops: number[], boarding?: { point: Point }[]) {
 	const metres = [0];
 	for (let i = 1; i < line.length; i++)
 		metres.push(metres[i - 1] + distance(line[i - 1], line[i]));
@@ -34,10 +34,7 @@ export function makeRoute(line: Point[], stops: number[]) {
 			(offset - metres[low]) / (metres[high] - metres[low]),
 		);
 	}
-	function locate({ point, stopIndex }: Bus) {
-		if (!stopIndex || stopIndex > stops.length) return null;
-		const from = metres[stops[stopIndex - 1]] - 45;
-		const to = stopIndex === stops.length ? end : metres[stops[stopIndex]] + 45;
+	function project(point: Point, from: number, to: number) {
 		let nearest = 32;
 		let offset: number | null = null;
 		for (let i = 1; i < line.length && metres[i - 1] <= to; i++) {
@@ -58,7 +55,24 @@ export function makeRoute(line: Point[], stops: number[]) {
 		}
 		return offset;
 	}
-	const platforms = stops.map((i) => metres[i]);
+	// Project each curb onto its own leg of the road once, never across the return trip.
+	const refs = stops.map((i) => metres[i]);
+	const platforms = refs.map((ref, i) => {
+		const point = boarding?.[i]?.point;
+		if (!point || i === 0 || i === refs.length - 1) return ref;
+		return project(point, refs[i - 1], refs[i + 1]) ?? ref;
+	});
+	function locate({ point, stopIndex }: Bus) {
+		if (!stopIndex || stopIndex > stops.length) return null;
+		// BIMS can change the stop index at the original location.
+		const i = stopIndex - 1;
+		const from = Math.min(refs[i], platforms[i]) - 45;
+		const to =
+			stopIndex === stops.length
+				? end
+				: Math.max(refs[i + 1], platforms[i + 1]) + 45;
+		return project(point, from, to);
+	}
 	// The sequence is directional. Do not use the nearest stop across the road.
 	function platformAt(offset: number) {
 		const i = platforms.findIndex((p) => p >= offset - 15);

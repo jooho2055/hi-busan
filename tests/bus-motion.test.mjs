@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeRoute, updateTrack } from '../src/app/blueline/bus-motion.ts';
-import { villageStops } from '../src/data/haeundae-2-stops.ts';
+import { jangsanBoarding, villageStops } from '../src/data/haeundae-2-stops.ts';
 import { haeundaeTwo, stopVertices } from '../src/data/haeundae-2.ts';
 
 const start = [35.16, 129.16];
@@ -55,13 +55,26 @@ test('forward bearing follows the bend and reverses on the inbound side', () => 
 	assert.ok(Math.abs(route.bearing(route.end - 150) + Math.PI / 2) < 0.01);
 });
 test('every platform belongs to the correct directional leg of the bus route', () => {
-	const line = makeRoute(haeundaeTwo, stopVertices);
+	const line = makeRoute(haeundaeTwo, stopVertices, villageStops);
 	assert.equal(villageStops.length, 50);
 	assert.equal(new Set(villageStops.map((s) => s.id)).size, 50);
 	assert.equal(villageStops[42].id, '186130103');
+	assert.equal(villageStops[42].point, jangsanBoarding);
+	assert.notDeepEqual(villageStops[7].point, jangsanBoarding);
+	let last = -1;
 	for (const [i, stop] of villageStops.entries()) {
 		const offset = line.locate({ ...gps(0, 0, i + 1), point: stop.point });
-		assert.ok(Number.isFinite(offset), stop.name);
+		assert.ok(Number.isFinite(offset) && offset > last, stop.name);
+		const { platform } = line.platformAt(offset - 1);
+		assert.ok(Math.abs(platform - offset) < 1, stop.name);
+		if (i > 0) {
+			const incoming = line.locate({ ...gps(0, 0, i), point: stop.point });
+			assert.ok(
+				Number.isFinite(incoming) && Math.abs(incoming - offset) < 1,
+				stop.name,
+			);
+		}
+		last = offset;
 	}
 });
 test('a repeated or out-of-order report cannot reset the clock or restart the bus', () => {
@@ -107,7 +120,7 @@ test('opposite stops on the same road resolve to different distances and respect
 	assert.deepEqual(next.at(35000).point, start);
 });
 test('all BIMS stop vertices and intermediate route points remain reachable in order', () => {
-	const line = makeRoute(haeundaeTwo, stopVertices);
+	const line = makeRoute(haeundaeTwo, stopVertices, villageStops);
 	assert.equal(stopVertices.length, 50);
 	assert.equal(stopVertices.at(-1), haeundaeTwo.length - 1);
 	let stop = 1;
