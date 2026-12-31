@@ -8,7 +8,21 @@ Hi Busan is a mobile travel guide for people visiting Busan, South Korea. It hel
 - English by default, with Korean, Japanese, Traditional Chinese (Taiwan), and Simplified Chinese available. Place pages show the Korean name so travelers can match it to signs.
 - An interactive Beach Train map with Mipo, Cheongsapo, and Songjeong stations. Choose a station to read its access guide and see a walking route from your current location or a manually selected starting station.
 - Busan BIMS arrival estimates for the Cheongsapo-bound Haeundae-gu 2 village bus at Jangsan. The panel checks every 20 seconds while visible and shows reported minutes, stops remaining and vehicle numbers. After two minutes without a change, it flags the estimate as delayed. An empty prediction list does not establish that service has ended. “Checked” shows the last successful lookup time.
-- In the Cheongsapo public transit view, NAVER Map shows recent Haeundae-gu 2 GPS reports for both directions. Tap any of the 50 stops or choose it from the list to check the direction and next stop. The 3D bus icon faces the estimated direction of travel along the route where available. Select a bus to follow it and show its approximate route, derived from BIMS stop order and OpenStreetMap roads via FOSSGIS OSRM. The visible tab checks for updates about every three seconds. After two consistent fixes, the prototype uses speed and stop sequence to estimate movement along the route. Near stops, fresh fixes help distinguish a likely stop, departure or pass. Two consecutive intervals of sustained movement allow an estimate up to 35 metres beyond a stop. A bus can still appear ahead or behind when reports are sparse. The marker catches up faster around bends and after departure. Movement is capped at 30 seconds and 120 metres beyond the last fix. Select an estimated vehicle to compare its marker with the blue dot showing its last reported position. Reports are marked delayed at 30 seconds and hidden at 60 seconds. The prototype shares position requests within one server process.
+- In **Cheongsapo → Public transit**, NAVER Map shows Haeundae-gu 2 buses and 50 stops across both directions. Tap a stop or select it from the list to check the direction and next stop.
+
+### Finding the Cheongsapo bus at Jangsan
+
+Choose **Jangsan · Exit 5** as your starting point to see the short walk to the boarding area. Look for **부산은행장산지점** (Busan Bank Jangsan Branch) as the next stop. Boarding markers are approximate. Check the direction on the stop sign before boarding.
+
+### Following a bus
+
+Select a bus to follow it and see its approximate route. The route uses BIMS stop order and OpenStreetMap roads via FOSSGIS OSRM. The 3D icon faces the estimated direction of travel when available. The blue dot shows the selected bus's last reported GPS position while the icon shows its estimated position.
+
+- **Updates.** The visible tab checks for positions about every three seconds. The server shares requests within a single process. Reports are marked delayed after 30 seconds and hidden after 60 seconds.
+- **Movement.** After two consistent GPS fixes, the prototype uses speed and stop sequence to estimate movement. It limits estimates to 30 seconds and 120 metres beyond the last fix. The icon can still appear ahead or behind when reports are sparse.
+- **Stops and turns.** Fresh fixes help distinguish stops, departures and passes. Two consecutive intervals of sustained movement allow an estimate up to 35 metres past a stop. The icon catches up faster around bends and after departure.
+
+### Map and location data
 
 The station guide uses NAVER Dynamic Map. The Beach Train line is derived from OpenStreetMap. If the map client ID is missing or NAVER fails to load or authorize the site, the guide falls back to Leaflet and OpenStreetMap. When travelers allow browser location access, Hi Busan sends the starting coordinates through its server to FOSSGIS OSRM for walking directions. The separate Busan BIMS arrival lookup uses stop and route IDs. Prototype photos include AI-generated placeholders. [OpenStreetMap attribution](https://www.openstreetmap.org/copyright) · [FOSSGIS routing service](https://routing.openstreetmap.de/about.html) · [Busan BIMS bus arrival API](https://www.data.go.kr/data/15092750/openapi.do)
 
