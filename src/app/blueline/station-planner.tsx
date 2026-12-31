@@ -144,6 +144,7 @@ export function StationPlanner({ lang }: { lang: Language }) {
 					))}
 				</div>
 				<StationMap
+					showBuses={mode === 'bus' && station.id === 'cheongsapo'}
 					lang={lang}
 					station={station}
 					onSelect={selectStation}

@@ -1,10 +1,16 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { LiveBuses } from './live-buses';
+import { haeundaeTwo } from '../../data/haeundae-2';
 import { beachTrainLine } from '../../data/beach-train-line';
-import { stations, stationText as t, type Point } from '../../data/stations';
+import { starts, stations, stationText as t, type Point } from '../../data/stations';
 import type { StationMapProps } from './station-map';
 
+const busRegion = [
+	...stations.map((item) => item.point),
+	...starts.map((item) => item.point),
+];
 function coordinate(point: Point) {
 	return new naver.maps.LatLng(...point);
 }
@@ -38,6 +44,7 @@ function path(
 
 export default function NaverMap({
 	lang,
+	showBuses,
 	station,
 	onSelect,
 	route,
@@ -46,6 +53,7 @@ export default function NaverMap({
 }: StationMapProps) {
 	const canvas = useRef<HTMLDivElement>(null);
 	const mapRef = useRef<naver.maps.Map | null>(null);
+	const [selectedBus, setSelectedBus] = useState('');
 	const overview = useRef(true);
 
 	useEffect(() => {
@@ -64,6 +72,7 @@ export default function NaverMap({
 		mapRef.current = map;
 		const rail = path(map, beachTrainLine, '#bd4936', 3, 0);
 		const updateLabels = () => {
+			el.classList.toggle('detailed-stops', map.getZoom() >= 15);
 			el.classList.toggle('compact-pins', map.getZoom() < 13);
 		};
 		updateLabels();
@@ -131,14 +140,27 @@ export default function NaverMap({
 		const observer = new ResizeObserver(() => {
 			if (!naver.maps) return;
 			map.autoResize();
-			fit(map, overview.current ? undefined : region);
+			fit(map, overview.current ? (showBuses ? busRegion : undefined) : region);
 		});
 		observer.observe(el);
 		return () => {
 			observer.disconnect();
 			if (naver.maps) lines.forEach((line) => line.setMap(null));
 		};
-	}, [route, station, start]);
+	}, [route, station, start, showBuses]);
+
+	const showLine = showBuses && !!selectedBus;
+	useEffect(() => {
+		const map = mapRef.current;
+		if (!map || !naver.maps || !showLine) return;
+		const casing = path(map, haeundaeTwo, '#ffffff', 7, 3);
+		const line = path(map, haeundaeTwo, '#008467', 4, 4);
+		return () => {
+			if (!naver.maps) return;
+			casing.setMap(null);
+			line.setMap(null);
+		};
+	}, [showLine]);
 
 	const origin = live ?? start;
 	useEffect(() => {
@@ -167,12 +189,22 @@ export default function NaverMap({
 			<button
 				className='map-overview'
 				onClick={() => {
+					setSelectedBus('');
 					overview.current = true;
-					if (naver.maps && mapRef.current) fit(mapRef.current);
+					if (naver.maps && mapRef.current)
+						fit(mapRef.current, showBuses ? busRegion : undefined);
 				}}
 			>
 				{t.restore[lang]}
 			</button>
+			{showBuses && (
+				<LiveBuses
+					selected={selectedBus}
+					setSelected={setSelectedBus}
+					lang={lang}
+					mapRef={mapRef}
+				/>
+			)}
 		</div>
 	);
 }

@@ -9,6 +9,7 @@ import NaverMap from './naver-map';
 
 export type StationMapProps = {
 	lang: Language;
+	showBuses: boolean;
 	station: Station;
 	onSelect: (station: Station) => void;
 	route: WalkRoute | null;
