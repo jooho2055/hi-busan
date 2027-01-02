@@ -18,8 +18,7 @@ header {
 	padding: 12px 5%;
 	border-bottom: 1px solid #dde3e5;
 }
-header a,
-.back {
+header a {
 	padding-block: 10px;
 }
 .brand-logo {
@@ -29,18 +28,8 @@ header a,
 	filter: brightness(1.09);
 	margin-block: -0.45rem;
 }
-.back {
-	display: block;
-	margin: 0 5%;
-	color: #325270;
-}
 .copy {
 	padding: 1.3rem 5%;
-}
-.region {
-	color: #456079;
-	font-weight: 600;
-	margin-bottom: 0.4rem;
 }
 h1 {
 	font-size: clamp(2rem, 6vw, 3rem);
@@ -53,12 +42,6 @@ h2 {
 	font-size: 1.45rem;
 	line-height: 1.2;
 	margin: 1.6rem 0 0.7rem;
-}
-.photo {
-	width: 100%;
-	height: auto;
-	aspect-ratio: 2.2;
-	object-fit: cover;
 }
 .intro {
 	margin: 0.75rem 0 1rem;
@@ -75,13 +58,6 @@ details p {
 	background: #f1f5fa;
 	padding: 1rem;
 	line-height: 1.6;
-}
-.copy .photo {
-	border-radius: 0.65rem;
-}
-.caption {
-	margin-top: 0.5rem;
-	font-weight: 600;
 }
 .hub {
 	color: #10182d;
@@ -102,18 +78,6 @@ details p {
 	z-index: 1;
 	border: 0;
 	padding: 0.25rem 4%;
-}
-.blueline-link {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1rem;
-	background: #183c40;
-	color: white;
-	font-weight: 700;
-	margin: 0.8rem 0;
-	padding: 1rem;
-	border-radius: 0.7rem;
 }
 .shell:has(.bottom-nav) {
 	padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
@@ -152,7 +116,6 @@ html:has(.bottom-nav) {
 .bottom-nav a[aria-current] svg {
 	stroke-width: 2.35;
 }
-.place-actions,
 .saved-row,
 .saved-row a,
 .save-place,
@@ -161,7 +124,6 @@ html:has(.bottom-nav) {
 	align-items: center;
 	gap: 0.6rem;
 }
-.place-actions,
 .saved-row {
 	justify-content: space-between;
 }
