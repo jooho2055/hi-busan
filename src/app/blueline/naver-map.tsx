@@ -1,7 +1,9 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { LiveBuses } from './live-buses';
 import { beachTrainLine } from '../../data/beach-train-line';
+import { busRoutes } from '../../data/bus-routes';
 import { stations, stationText as t, type Point } from '../../data/stations';
 import type { StationMapProps } from './station-map';
 
@@ -38,17 +40,28 @@ function path(
 
 export default function NaverMap({
 	lang,
+	showBuses,
+	busNumber,
+	onBusChange,
 	station,
 	onSelect,
 	route,
 	live,
 	start,
 }: StationMapProps) {
+	const busRegion = (busRoutes.find((row) => row.number === busNumber) ?? busRoutes[0])
+		.points;
 	const canvas = useRef<HTMLDivElement>(null);
 	const mapRef = useRef<naver.maps.Map | null>(null);
-	const overview = useRef(true);
+	const [selectedBus, setSelectedBus] = useState('');
+	const [stopIndex, setStopIndex] = useState<number | null>(null);
+	const view = useRef<'overview' | 'walk' | 'explore'>('overview');
+	const explore = useCallback(() => {
+		view.current = 'explore';
+	}, []);
 
-	useEffect(() => {
+	// Bus overlays need the map before their first effect runs.
+	useLayoutEffect(() => {
 		const el = canvas.current;
 		if (!el || !naver.maps) return;
 		const map = new naver.maps.Map(el, {
@@ -64,6 +77,7 @@ export default function NaverMap({
 		mapRef.current = map;
 		const rail = path(map, beachTrainLine, '#bd4936', 3, 0);
 		const updateLabels = () => {
+			el.classList.toggle('detailed-stops', map.getZoom() >= 15);
 			el.classList.toggle('compact-pins', map.getZoom() < 13);
 		};
 		updateLabels();
@@ -127,18 +141,27 @@ export default function NaverMap({
 		const region = route
 			? [...route.line, station.point, ...(start ? [start] : [])]
 			: undefined;
-		overview.current = !route;
+		view.current = route ? 'walk' : 'overview';
 		const observer = new ResizeObserver(() => {
 			if (!naver.maps) return;
 			map.autoResize();
-			fit(map, overview.current ? undefined : region);
+			// A change in the live panel height must not undo a stop selection.
+			if (view.current === 'explore') return;
+			fit(
+				map,
+				view.current === 'overview'
+					? showBuses
+						? busRegion
+						: undefined
+					: region,
+			);
 		});
 		observer.observe(el);
 		return () => {
 			observer.disconnect();
 			if (naver.maps) lines.forEach((line) => line.setMap(null));
 		};
-	}, [route, station, start]);
+	}, [route, station, start, showBuses, busRegion]);
 
 	const origin = live ?? start;
 	useEffect(() => {
@@ -163,16 +186,36 @@ export default function NaverMap({
 
 	return (
 		<div className='station-map-wrap'>
-			<div ref={canvas} className='station-map' aria-label={t.link[lang]} />
+			<div
+				ref={canvas}
+				className='station-map'
+				aria-label={showBuses ? t.liveMap[lang] : t.link[lang]}
+			/>
 			<button
 				className='map-overview'
 				onClick={() => {
-					overview.current = true;
-					if (naver.maps && mapRef.current) fit(mapRef.current);
+					setSelectedBus('');
+					setStopIndex(null);
+					view.current = 'overview';
+					if (naver.maps && mapRef.current)
+						fit(mapRef.current, showBuses ? busRegion : undefined);
 				}}
 			>
-				{t.restore[lang]}
+				{showBuses ? t.busOverview[lang] : t.restore[lang]}
 			</button>
+			{showBuses && (
+				<LiveBuses
+					busNumber={busNumber}
+					onBusChange={onBusChange}
+					stopIndex={stopIndex}
+					setStopIndex={setStopIndex}
+					onExplore={explore}
+					selected={selectedBus}
+					setSelected={setSelectedBus}
+					lang={lang}
+					mapRef={mapRef}
+				/>
+			)}
 		</div>
 	);
 }

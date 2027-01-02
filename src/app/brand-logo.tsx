@@ -4,10 +4,10 @@ export function BrandLogo() {
 	return (
 		<Image
 			className='brand-logo'
-			src='/brand/hi-busan-logo.webp'
+			src='/brand/hi-busan-lighthouse.webp'
 			alt='Hi Busan'
-			width={776}
-			height={160}
+			width={1983}
+			height={793}
 			unoptimized
 		/>
 	);

@@ -1,3 +1,4 @@
+import { SavePlace } from './saved/saved-places';
 import { stationText } from '../data/stations';
 import { SiteHeader } from './site-header';
 import Link from 'next/link';
@@ -50,7 +51,10 @@ export function Guide({
 					</Link>
 					{photo(place.slug)}
 					<div className='copy'>
-						<p className='region'>{place.region[lang]}</p>
+						<div className='place-actions'>
+							<p className='region'>{place.region[lang]}</p>
+							<SavePlace slug={place.slug} lang={lang} />
+						</div>
 						<h1>{place.title[lang]}</h1>
 						<p lang={lang === 'ko' ? 'en' : 'ko'}>
 							{lang === 'ko' ? place.title.en : place.title.ko}
@@ -74,9 +78,6 @@ export function Guide({
 				</article>
 			) : (
 				<section className='copy'>
-					<Link className='back' href={'/home' + suffix}>
-						← {t.home}
-					</Link>
 					<h1>
 						{places.find((p) => p.region.en === area)?.region[lang] ??
 							sectionTitle}

@@ -448,3 +448,524 @@
 	overflow-wrap: anywhere;
 	text-wrap: balance;
 }
+
+.station-map .bus-pin {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 64px;
+	height: 52px;
+	cursor: pointer;
+	color: #075044;
+}
+.station-map .bus-model {
+	width: 42px;
+	height: 42px;
+	margin-bottom: -3px;
+	filter: drop-shadow(0 1px 1.5px #13263880) drop-shadow(0 0 1px white);
+	pointer-events: none;
+}
+.station-map .bus-model svg {
+	width: 100%;
+	height: 100%;
+}
+.station-map .bus-model:empty {
+	background: url('/maps/village-bus.svg') center/26px 26px no-repeat;
+}
+.station-map .bus-pin span {
+	white-space: nowrap;
+	font: 800 10px/14px system-ui;
+	border-radius: 4px;
+	padding: 0 3px;
+	background: #fffffff2;
+	box-shadow: 0 1px 3px #13356033;
+}
+.station-map .bus-pin.selected span {
+	background: #006354;
+	color: white;
+}
+.station-map .bus-pin.delayed .bus-model {
+	filter: hue-rotate(-125deg) drop-shadow(0 1px 2px #12364755);
+}
+.station-map .bus-pin.delayed span {
+	color: white;
+	background: #97490a;
+}
+.bus-selection {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	margin: 6px 0;
+	gap: 0 6px;
+}
+.bus-selection button {
+	min-height: 40px;
+	color: #006354;
+	text-decoration: underline;
+	font-weight: 700;
+	cursor: pointer;
+}
+.bus-selection small {
+	width: 100%;
+	color: #52686d;
+}
+.bus-selection small::before {
+	content: '';
+	display: inline-block;
+	width: 20px;
+	height: 4px;
+	background: #008467;
+	border-radius: 2px;
+	vertical-align: middle;
+	margin-right: 6px;
+}
+.live-buses {
+	padding: 12px;
+	color: #183c40;
+	font-size: 0.85rem;
+}
+.bus-heading {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px;
+}
+.bus-heading small {
+	color: #52686d;
+}
+.live-buses p {
+	margin-top: 6px;
+}
+.vehicle-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+	gap: 6px;
+}
+.vehicle-list button {
+	margin-top: 8px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	border: 1px solid #d2e5e4;
+	background: #eff8f7;
+	border-radius: 10px;
+	min-height: 52px;
+	padding: 5px;
+	font-variant-numeric: tabular-nums;
+}
+.vehicle-list button[aria-pressed='true'] {
+	background: #183c40;
+	color: white;
+}
+.vehicle-list button span {
+	font-size: 0.76rem;
+}
+.vehicle-list small {
+	color: #853c04;
+	background: #ffebca;
+	padding: 0 5px;
+	border-radius: 4px;
+}
+.bus-direction {
+	width: 100%;
+	font-weight: 700;
+	margin-bottom: 4px;
+}
+.station-map .bus-fix,
+.bus-selection .fix-key::before {
+	background: #155bc1;
+	border: 2px solid white;
+	box-shadow: 0 0 0 1px #155bc1;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	box-sizing: border-box;
+}
+.bus-selection .fix-key {
+	margin-top: 5px;
+}
+.bus-selection .fix-key::before {
+	margin-inline: 4px 10px;
+}
+.station-map .bus-pin.estimated span::before {
+	content: '≈ ';
+}
+.vehicle-list .status {
+	background: transparent;
+	color: inherit;
+}
+
+.station-map .village-stop {
+	width: 22px;
+	height: 22px;
+	display: grid;
+	place-items: center;
+	cursor: pointer;
+}
+.village-stop::before {
+	content: '';
+	display: block;
+	width: 7px;
+	height: 7px;
+	box-sizing: border-box;
+	border: 1.6px solid #006655;
+	background: white;
+	border-radius: 50%;
+	box-shadow: 0 0 0 1px #ffffffdb;
+}
+.detailed-stops .village-stop::before,
+.village-stop.active::before {
+	width: 16px;
+	height: 16px;
+	border: 1.5px solid white;
+	background: #186658 center/10px 10px no-repeat
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 18'%3E%3Cpath fill='white' fill-rule='evenodd' d='M1 4Q1 1 4 1H12Q15 1 15 4V14H14V17H11V15H5V17H2V14H1ZM3 4V9H13V4ZM3 11V13H5V11ZM11 11V13H13V11Z'/%3E%3C/svg%3E");
+	box-shadow: 0 1px 3px #183c4055;
+}
+.village-stop.active::before {
+	background-color: #154baf;
+	box-shadow: 0 0 0 4px #3874e852;
+}
+.bus-stops select {
+	display: block;
+	width: 100%;
+	min-height: 42px;
+	margin-top: 10px;
+	border: 1px solid #cddfdb;
+	border-radius: 10px;
+	background: white;
+	color: #143f41;
+	font-size: 0.86rem;
+	padding-inline: 10px;
+	text-overflow: ellipsis;
+}
+.stop-info {
+	margin-top: 7px;
+	line-height: 1.6;
+}
+
+.station-map .bus-route-arrow {
+	background: white;
+	clip-path: polygon(50% 0, 100% 100%, 50% 74%, 0 100%);
+	pointer-events: none;
+}
+
+.stop-actions,
+.stop-lines li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px 10px;
+	flex-wrap: wrap;
+}
+.stop-actions button {
+	color: #006354;
+	min-height: 38px;
+	cursor: pointer;
+	font-weight: 700;
+}
+.stop-actions button:last-child {
+	font-size: 20px;
+	width: 34px;
+}
+.stop-actions strong {
+	margin-right: auto;
+}
+.stop-lines {
+	background: #f0f7f5;
+	padding: 10px 12px;
+	border-radius: 12px;
+	margin-top: 8px;
+}
+.stop-lines ul {
+	margin: 4px 0 0;
+	padding: 0;
+}
+.stop-lines li {
+	padding: 6px 0;
+	border-top: 1px solid #d5e6e1;
+}
+.stop-lines li:has(button) {
+	padding: 0;
+}
+.stop-lines button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 44px;
+	text-align: start;
+	cursor: pointer;
+}
+.stop-lines button b {
+	margin-inline-end: auto;
+	color: #006354;
+	white-space: nowrap;
+}
+.stop-lines button span[aria-hidden] {
+	font-size: 1.3rem;
+	color: #006354;
+}
+.stop-lines button[aria-pressed='true'] b {
+	background: #00765d;
+	color: white;
+	border-radius: 6px;
+	padding: 2px 6px;
+}
+.stop-lines span {
+	font-variant-numeric: tabular-nums;
+}
+
+.trip-intro {
+	display: grid;
+	align-items: stretch;
+}
+.trip-intro .station-hero {
+	min-height: clamp(12rem, 29svh, 22rem);
+	background-position: center;
+}
+.trip-card {
+	position: relative;
+	margin: -1.2rem 0.85rem 1.5rem;
+	padding: clamp(1.15rem, 4vw, 2rem);
+	border-radius: 1.45rem;
+	background: white;
+	box-shadow: 0 6px 28px #142f3610;
+	border: 1px solid #e5e8e2;
+}
+.trip-card h2,
+.trip-bar h1 {
+	font-weight: 750;
+	font-size: clamp(1.24rem, 3vw, 1.55rem);
+	letter-spacing: -0.035em;
+}
+.trip-card .station-tabs,
+.line-picker {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	padding: 4px;
+	gap: 4px;
+	border: none;
+	border-radius: 1rem;
+	background: #edf3f1;
+}
+.trip-card .station-tabs {
+	margin-top: 1rem;
+}
+.trip-guide {
+	word-break: keep-all;
+	overflow-wrap: anywhere;
+	padding: 1.2rem 0.2rem 1.45rem;
+	color: #3b5656;
+	line-height: 1.65;
+	font-size: 0.96rem;
+}
+.trip-guide b {
+	color: #173d40;
+}
+.trip-card .location-button {
+	min-height: 54px;
+}
+.live-link {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 0.7rem;
+	color: #006354;
+	font-weight: 700;
+	border: 1px solid #bad4cc;
+	border-radius: 0.8rem;
+	margin: 0.75rem 0;
+	min-height: 50px;
+	cursor: pointer;
+}
+.live-signal {
+	height: 0.55rem;
+	width: 0.55rem;
+	border-radius: 50%;
+	background: #008467;
+	box-shadow: 0 0 0 4px #def4e9;
+}
+.operator-link {
+	display: block;
+	text-align: center;
+	padding: 0.55rem 0;
+	font-size: 0.82rem;
+	color: #506763;
+}
+.trip-options {
+	max-width: 38rem;
+	margin: 0.5rem auto;
+	padding: clamp(1.1rem, 4vw, 2rem);
+}
+.trip-options h2 {
+	margin-bottom: 1.1rem;
+}
+.trip-options h3 {
+	margin: 1.65rem 0 0.5rem;
+	color: #496663;
+	font-size: 0.86rem;
+	font-weight: 650;
+}
+.trip-options .route-note {
+	margin-top: 0.65rem;
+}
+.trip-bar {
+	display: flex;
+	align-items: center;
+	padding: 0.5rem 3%;
+	gap: 0.8rem;
+}
+.trip-bar button {
+	font-size: 1.5rem;
+	background: white;
+	border: 1px solid #dde6e0;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	cursor: pointer;
+}
+.trip-option,
+.trip-summary {
+	display: flex;
+	align-items: center;
+	text-align: start;
+	gap: 0.75rem;
+	width: 100%;
+	padding: 1rem 0.25rem;
+	border-top: 1px solid #e2eae6;
+	line-height: 1.45;
+}
+.trip-summary {
+	border: none;
+	padding-top: 0;
+	color: #355454;
+}
+.trip-summary button {
+	cursor: pointer;
+	color: #006354;
+	font-weight: 650;
+	white-space: nowrap;
+}
+.trip-option {
+	cursor: pointer;
+	min-height: 64px;
+}
+.trip-option > :first-child,
+.trip-summary b {
+	margin-inline-end: auto;
+}
+.trip-option > :last-child {
+	color: #42766a;
+	font-size: 1.3rem;
+}
+.trip-option small {
+	display: block;
+	margin-top: 0.3rem;
+	color: #52686d;
+}
+.trip-option-with-time {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 9rem) auto;
+	gap: clamp(0.45rem, 2vw, 0.85rem);
+	min-height: 4.6rem;
+	padding-block: 0.7rem;
+	word-break: keep-all;
+	overflow-wrap: anywhere;
+}
+.trip-time {
+	text-align: end;
+	font-size: 0.82rem;
+	color: #45615e;
+}
+.trip-time strong {
+	display: block;
+	font-size: 1.12rem;
+	color: #007257;
+	font-variant-numeric: tabular-nums;
+}
+.trip-time .trip-time-status {
+	color: #52686d;
+	font-size: 0.8rem;
+	font-weight: 600;
+}
+.trip-option:hover,
+.live-link:hover,
+.line-picker button:hover {
+	background: #f2f8f6;
+}
+.line-picker button {
+	color: #28514c;
+	padding: 0.5rem 0.1rem;
+	font-size: 0.87rem;
+	font-weight: 700;
+	min-height: 42px;
+	border-radius: 0.8rem;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+.line-picker button[aria-pressed='true'] {
+	background: #006d59;
+	color: white;
+}
+.live-buses > p {
+	font-size: 0.82rem;
+	color: #52686d;
+	margin: 0.55rem 0.3rem 0;
+}
+.station-workspace {
+	margin: 0;
+	padding-top: 0;
+}
+.station-workspace.live-only {
+	grid-template-columns: minmax(0, 1fr);
+}
+.station-workspace .station-map {
+	height: clamp(18rem, 48svh, 36rem);
+}
+.live-only .station-map {
+	height: clamp(18rem, calc(100svh - 19rem), 46rem);
+}
+.station-workspace .routing-credit {
+	grid-column: 1/-1;
+	margin: 0;
+}
+.station-workspace .station-panel h2 {
+	margin-bottom: 0.45rem;
+}
+.trip-bar + .trip-options {
+	width: min(94%, 38rem);
+}
+@media (min-width: 780px) {
+	.trip-intro {
+		margin: clamp(1.2rem, 4vw, 3rem) 3%;
+		grid-template-columns: 1.15fr 1fr;
+		border-radius: 1.5rem;
+		overflow: hidden;
+		box-shadow: 0 8px 32px #173e4210;
+	}
+	.trip-intro .station-hero {
+		padding: 2.3rem;
+	}
+	.trip-intro .station-hero h1 {
+		font-size: clamp(2.2rem, 4vw, 3.3rem);
+	}
+	.trip-intro .trip-card {
+		margin: 0;
+		border: 0;
+		border-radius: 0;
+		padding: clamp(1.6rem, 3vw, 3rem);
+	}
+	.station-workspace .station-map {
+		height: clamp(23rem, 56svh, 40rem);
+	}
+	.live-only .station-map {
+		height: clamp(24rem, calc(100svh - 20rem), 46rem);
+	}
+}

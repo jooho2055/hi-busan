@@ -1,0 +1,93 @@
+.city-toolbar,
+.city-toolbar a,
+.city-places a {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+}
+.city-toolbar {
+	justify-content: space-between;
+	padding: 0.55rem 4% 0.85rem;
+}
+.city-toolbar h1 {
+	font-size: 1.5rem;
+}
+.city-toolbar a {
+	border-radius: 2rem;
+	background: #125ad0;
+	color: white;
+	font-weight: 650;
+	padding: 0.65rem 1.05rem;
+}
+.city-frame {
+	isolation: isolate;
+	height: clamp(18rem, 53svh, 38rem);
+	background: #edf3f7;
+}
+.city-canvas {
+	width: 100%;
+	height: 100%;
+}
+.city-places {
+	padding: 0 5%;
+}
+.city-places h2 {
+	font-size: 1.15rem;
+	margin: 1rem 0 0.4rem;
+}
+.city-places a {
+	padding: 0.8rem 0;
+	border-bottom: 1px solid #e8edf2;
+	font-weight: 650;
+}
+.city-places small {
+	margin-left: auto;
+	font-weight: 400;
+	color: #506177;
+}
+.city-places span,
+.city-canvas .city-pin {
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	width: 26px;
+	height: 26px;
+	background: #155ad6;
+	color: white;
+	font: bold 14px/1 system-ui;
+	flex-shrink: 0;
+}
+.city-canvas .city-pin {
+	position: relative;
+	border: 2px solid white;
+	box-shadow: 0 1px 5px #102a5466;
+	text-decoration: none;
+}
+.city-wide .city-pin[data-place='market'] {
+	--lift: -32px;
+}
+.city-wide .city-pin[data-place='cheongsapo'] {
+	--lift: 32px;
+}
+.city-wide .city-pin[data-place='yonggungsa'] {
+	--lift: -66px;
+}
+.city-wide .city-pin {
+	top: var(--lift, 0px);
+}
+.city-wide .city-pin[data-place='market']::before,
+.city-wide .city-pin[data-place='yonggungsa']::before,
+.city-wide .city-pin[data-place='cheongsapo']::before {
+	content: '';
+	position: absolute;
+	left: calc(50% - 1px);
+	width: 2px;
+	top: 23px;
+	height: calc(-12px - var(--lift));
+	background: #155ad6;
+	pointer-events: none;
+}
+.city-wide .city-pin[data-place='cheongsapo']::before {
+	top: -21px;
+	height: 20px;
+}

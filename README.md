@@ -6,8 +6,22 @@ Hi Busan is a mobile travel guide for people visiting Busan, South Korea. It hel
 
 - A welcome screen, a discovery home with featured places, and five menus for places, food, itineraries, transit, and travel tips.
 - English by default, with Korean, Japanese, Traditional Chinese (Taiwan), and Simplified Chinese available. Place pages show the Korean name so travelers can match it to signs.
-- An interactive Beach Train map with Mipo, Cheongsapo, and Songjeong stations. Choose a station to read its access guide and see a walking route from your current location or a manually selected starting station.
-- Busan BIMS arrival estimates for the Cheongsapo-bound Haeundae-gu 2 village bus at Jangsan. The panel checks every 20 seconds while visible and shows reported minutes, stops remaining and vehicle numbers. After two minutes without a change, it flags the estimate as delayed. An empty prediction list does not establish that service has ended. “Checked” shows the last successful lookup time.
+- A Beach Train guide for Mipo, Cheongsapo, and Songjeong. Choose a destination, your current location or a preset starting point, and then a route to open its map. The Cheongsapo guide offers Haeundae-gu 2 and 7 from Jangsan, showing BIMS arrival estimates when available alongside walking options.
+- Open **Live bus map** directly from the Beach Train guide to see Haeundae-gu 2, 7, and 10 on NAVER Map. Tap a stop to see the services and available arrival estimates for that platform. The map can keep following a selected bus while you inspect a stop on its route.
+
+### Finding the Cheongsapo bus at Jangsan
+
+Choose **Jangsan · Exit 5** as your starting point to see the short walk to the boarding area. For Haeundae-gu 2, look for **부산은행장산지점** (Busan Bank Jangsan Branch) as the next stop. Boarding markers are approximate. Check the direction on the stop sign before boarding.
+
+### Following a bus
+
+Select a bus to follow it. The lines use BIMS stop order and OpenStreetMap roads via FOSSGIS OSRM. Arrows show the direction of travel and the 3D bus icons follow the corresponding line when their direction can be estimated.
+
+- **Updates.** The visible tab checks the selected line about every three seconds while recent positions are available. The server shares requests within a single process. Positions older than 60 seconds are hidden.
+- **Movement.** After two consistent GPS fixes, the prototype uses speed and stop sequence to estimate movement. It limits estimates to 30 seconds and 120 metres beyond the last fix. The icon can still appear ahead or behind when reports are sparse.
+- **Stops and turns.** Fresh fixes help distinguish stops, departures and passes. Two consecutive intervals of sustained movement allow an estimate up to 35 metres past a stop. The icon catches up faster around bends and after departure.
+
+### Map and location data
 
 The station guide uses NAVER Dynamic Map. The Beach Train line is derived from OpenStreetMap. If the map client ID is missing or NAVER fails to load or authorize the site, the guide falls back to Leaflet and OpenStreetMap. When travelers allow browser location access, Hi Busan sends the starting coordinates through its server to FOSSGIS OSRM for walking directions. The separate Busan BIMS arrival lookup uses stop and route IDs. Prototype photos include AI-generated placeholders. [OpenStreetMap attribution](https://www.openstreetmap.org/copyright) · [FOSSGIS routing service](https://routing.openstreetmap.de/about.html) · [Busan BIMS bus arrival API](https://www.data.go.kr/data/15092750/openapi.do)
 
@@ -30,13 +44,13 @@ To enable NAVER Maps, select Dynamic Map in NAVER Cloud and register the web ori
 NEXT_PUBLIC_NAVER_MAP_CLIENT_ID=your_public_client_id
 ```
 
-To enable bus arrivals, request access to the Busan BIMS bus arrival API on the public data portal. Put the decoded service key in `.env.local` at the project root and restart the server. Keep the key in this local file. Existing installations can use the previous TAGO_ARRIVAL_API_KEY variable for the shared data.go.kr key with BIMS access. The app only queries BIMS.
+To enable bus arrivals and vehicle positions, request access to the Busan BIMS bus arrival API on the public data portal. Put the decoded service key in `.env.local` at the project root and restart the server. Keep the key in this local file. Existing installations can use the previous TAGO_ARRIVAL_API_KEY variable for the shared data.go.kr key with BIMS access. The app only queries BIMS.
 
 ```dotenv
 BIMS_API_KEY=your_decoded_service_key
 ```
 
-Run `node --test tests/arrival-clock.test.mjs` to check BIMS parsing and display states. In the Beach Train guide, select **Cheongsapo → Public transit** to see arrivals. [Request Busan BIMS API access](https://www.data.go.kr/data/15092750/openapi.do)
+Run `node --test tests/*.test.mjs` to check BIMS parsing and display states. Open the [Beach Train guide in developer mode](http://localhost:3000/blueline?debug=1) on the development server to inspect reported GPS fixes, vehicle identifiers, and delay indicators. [Request Busan BIMS API access](https://www.data.go.kr/data/15092750/openapi.do)
 
 ## Release plan
 

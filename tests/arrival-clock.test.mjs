@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mergeArrivals, arrivalDisplay } from '../src/app/blueline/arrival-clock.ts';
-import { readBims } from '../src/app/api/cheongsapo-arrivals/bims.ts';
+import { readBims, readStopLines } from '../src/app/api/cheongsapo-arrivals/bims.ts';
 
 const xml = (fields = '') =>
 	`<response><header><resultCode>00</resultCode></header><body><items><item><bstopid>186130103</bstopid><lineid>5290902000</lineid>${fields}</item></items></body></response>`;
@@ -55,4 +55,20 @@ test('repeated estimates expire independently by vehicle', () => {
 		100000,
 	);
 	assert.equal(arrivalDisplay(changed.arrivals[0], 120000), 2);
+});
+
+test('stop lookup keeps routes without predictions and excludes the opposite platform', () => {
+	const body = xml('<lineno>해운대구2</lineno>' + first).replace(
+		'</items>',
+		`
+ <item><bstopid>186130103</bstopid><lineid>5290910000</lineid><lineno>해운대구10</lineno></item>
+ <item><bstopid>186920303</bstopid><lineid>7</lineid><lineno>7</lineno></item></items>`,
+	);
+	const lines = readStopLines(body, '186130103');
+	assert.deepEqual(
+		lines.map((line) => line.name),
+		['해운대구2', '해운대구10'],
+	);
+	assert.equal(lines[0].arrivals[0].vehicle, '1250');
+	assert.deepEqual(lines[1].arrivals, []);
 });

@@ -9,15 +9,37 @@ function numberField(value?: string) {
 	return value && /^\d+$/.test(value) ? Number(value) : null;
 }
 
-export function readBims(xml: string): Arrival[] {
+function readRows(xml: string): Row[] {
 	const data = parser.parse(xml, true)?.response;
 	if (data?.header?.resultCode !== '00' || data.body?.items == null)
 		throw new Error('Invalid BIMS response');
 	const item = data.body.items.item;
 	if (!item && (data.body.items === '' || data.body.totalCount === '0')) return [];
-	const rows: Row[] = Array.isArray(item) ? item : [item];
+	return Array.isArray(item) ? item : [item];
+}
+
+export function readBims(xml: string): Arrival[] {
+	const rows = readRows(xml);
+	if (!rows.length) return [];
 	const row = rows.find((r) => r?.bstopid === stop.bstopid && r.lineid === stop.lineid);
 	if (!row) throw new Error('Unexpected BIMS stop or route');
+	return predictions(row);
+}
+
+export type StopLine = { id: string; name: string; arrivals: Arrival[] };
+
+export function readStopLines(xml: string, id: string): StopLine[] {
+	const lines = new Map<string, StopLine>();
+	for (const row of readRows(xml)) {
+		if (row?.bstopid !== id || !row.lineid || !row.lineno) continue;
+		const arrivals = predictions(row);
+		if (!lines.has(row.lineid) || arrivals.length)
+			lines.set(row.lineid, { id: row.lineid, name: row.lineno, arrivals });
+	}
+	return [...lines.values()];
+}
+
+function predictions(row: Row) {
 	const arrivals: Arrival[] = [];
 	for (const slot of [1, 2]) {
 		const value = row['min' + slot];

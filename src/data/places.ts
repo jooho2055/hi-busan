@@ -1,6 +1,7 @@
 export const places = [
 	{
 		slug: 'cheongsapo',
+		point: [35.16126, 129.19154] as [number, number],
 		region: {
 			en: 'Haeundae',
 			ko: '해운대',
@@ -56,6 +57,7 @@ export const places = [
 	},
 	{
 		slug: 'gamcheon',
+		point: [35.097, 129.009] as [number, number],
 		region: { en: 'Saha', ko: '사하', ja: '沙下', 'zh-TW': '沙下', 'zh-CN': '沙下' },
 		featured: 'gamcheon',
 		headline: {
@@ -104,6 +106,7 @@ export const places = [
 	},
 	{
 		slug: 'gwangalli',
+		point: [35.15417, 129.12056] as [number, number],
 		region: {
 			en: 'Suyeong',
 			ko: '수영',
@@ -158,6 +161,7 @@ export const places = [
 	},
 	{
 		slug: 'yonggungsa',
+		point: [35.18833, 129.22333] as [number, number],
 		region: {
 			en: 'Gijang',
 			ko: '기장',
@@ -212,6 +216,7 @@ export const places = [
 	},
 	{
 		slug: 'market',
+		point: [35.1614, 129.1623] as [number, number],
 		region: {
 			en: 'Haeundae',
 			ko: '해운대',

@@ -1,3 +1,4 @@
+import { jangsanBoarding } from './haeundae-2-stops';
 import type { Language } from './languages';
 
 export type Point = [latitude: number, longitude: number];
@@ -5,6 +6,157 @@ function localized(en: string, ko: string, ja: string, tw: string, cn: string) {
 	return { en, ko, ja, 'zh-TW': tw, 'zh-CN': cn } satisfies Record<Language, string>;
 }
 export const stationText = {
+	close: localized('Stop following', '추적 종료', '追跡を終了', '停止追蹤', '停止跟踪'),
+	directions: localized('Directions', '길찾기', '行き方', '路線規劃', '路线规划'),
+	liveMap: localized(
+		'Live bus map',
+		'실시간 버스 지도',
+		'リアルタイムバスマップ',
+		'即時公車地圖',
+		'实时公交地图',
+	),
+	back: localized('Back', '뒤로', '戻る', '返回', '返回'),
+	from: localized(
+		'Where are you starting?',
+		'어디에서 출발하세요?',
+		'どこから出発しますか？',
+		'從哪裡出發？',
+		'从哪里出发？',
+	),
+	change: localized('Change', '변경', '変更', '變更', '更改'),
+	choose: localized(
+		'Choose a route',
+		'경로 선택',
+		'ルートを選択',
+		'選擇路線',
+		'选择路线',
+	),
+	nextBus: localized(
+		'Bus arrival at Jangsan',
+		'장산역 버스 도착',
+		'萇山駅のバス到着',
+		'公車抵達萇山站',
+		'公交抵达苌山站',
+	),
+	walkDuration: localized(
+		'Walk to destination',
+		'목적지까지 도보',
+		'目的地までの徒歩時間',
+		'步行至目的地',
+		'步行至目的地',
+	),
+	boardWalk: localized(
+		'Walk to board',
+		'승차장까지 도보',
+		'乗り場まで徒歩',
+		'步行至乘車處',
+		'步行至乘车处',
+	),
+	liveEmpty: localized(
+		'No recent bus locations',
+		'최근 버스 위치가 없어요',
+		'最新の位置情報がありません',
+		'暫無近期公車位置',
+		'暂无近期公交位置',
+	),
+	liveLate: localized(
+		'Locations may be out of date',
+		'위치 정보가 늦게 들어오고 있어요',
+		'位置情報が遅れています',
+		'位置資訊可能延遲',
+		'位置信息可能延迟',
+	),
+	liveError: localized(
+		'Bus locations unavailable',
+		'버스 위치를 불러올 수 없어요',
+		'バスの位置を取得できません',
+		'無法取得公車位置',
+		'无法获取公交位置',
+	),
+	stationIntro: localized(
+		'Ride from Jangsan Station to the Blueline Park stop.',
+		'장산역에서 마을버스를 타고 블루라인파크 정류장에서 내려요.',
+		'萇山駅からマウルバスでブルーラインパーク下車。',
+		'從萇山站搭社區公車至藍線公園站。',
+		'从苌山站乘社区巴士至蓝线公园站。',
+	),
+
+	stopList: localized('Bus stops', '버스 정류장', 'バス停', '公車站', '公交站'),
+	toHaeundae: localized(
+		'To Haeundae Station',
+		'해운대역 방면',
+		'海雲台駅方面',
+		'往海雲臺站',
+		'往海云台站',
+	),
+	toCheongsapo: localized(
+		'To Cheongsapo',
+		'청사포 방면',
+		'青沙浦方面',
+		'往青沙浦',
+		'往青沙浦',
+	),
+	lastStop: localized('Last stop', '종점', '終点', '終點站', '终点站'),
+	nextStop: localized('Next stop', '다음 정류장', '次のバス停', '下一站', '下一站'),
+	busEstimate: localized('Estimated', '추정 위치', '推定位置', '推估位置', '估算位置'),
+	busFix: localized(
+		'Last GPS report',
+		'마지막 GPS 위치',
+		'最後のGPS位置',
+		'最後 GPS 位置',
+		'上次 GPS 位置',
+	),
+	busBadge: localized(
+		'Haeundae {number}',
+		'해운대구{number}',
+		'海雲台区{number}',
+		'海雲臺區{number}',
+		'海云台区{number}',
+	),
+	busOverview: localized(
+		'Full route',
+		'노선 전체 보기',
+		'路線全体',
+		'查看全線',
+		'查看全线',
+	),
+	busApprox: localized(
+		'Approximate route',
+		'참고용 노선',
+		'参考ルート',
+		'路線示意',
+		'线路示意',
+	),
+	busLine: localized(
+		'Haeundae {number} · Both directions',
+		'해운대구{number}번 · 양방향',
+		'海雲台区{number}番 · 両方向',
+		'海雲臺區{number}號 · 雙向',
+		'海云台区{number}路 · 双向',
+	),
+	busLoading: localized(
+		'Finding buses…',
+		'버스 위치 조회 중…',
+		'バスを検索中…',
+		'正在查詢公車…',
+		'正在查询公交车…',
+	),
+	busEmpty: localized(
+		'No recent GPS reports',
+		'최근 1분 내 위치 정보가 없어요',
+		'直近1分の位置情報はありません',
+		'最近一分鐘沒有位置資訊',
+		'最近一分钟没有位置信息',
+	),
+	busError: localized(
+		'GPS unavailable · Retrying…',
+		'위치 조회 실패 · 재시도 중',
+		'位置情報を再取得中',
+		'無法取得位置，正在重試',
+		'无法获取位置，正在重试',
+	),
+	busDelay: localized('Delayed', '지연', '遅延', '延遲', '延迟'),
+	busFocus: localized('Show bus', '버스 확대', 'バスを表示', '顯示公車', '显示公交车'),
 	title: localized(
 		'Beach Train stations',
 		'해변열차 정거장',
@@ -243,7 +395,7 @@ export const transfers = {
 		),
 	},
 	cheongsapo: {
-		point: [35.1696375, 129.1767392] as Point,
+		point: jangsanBoarding,
 		name: localized(
 			'Jangsan bus stop',
 			'장산역 버스정류장',
