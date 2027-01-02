@@ -26,6 +26,8 @@ header a,
 	display: block;
 	width: clamp(8rem, 34vw, 10rem);
 	height: auto;
+	filter: brightness(1.09);
+	margin-block: -0.45rem;
 }
 .back {
 	display: block;
@@ -205,24 +207,14 @@ details p {
 	border: 0;
 	padding: 0.25rem 4%;
 }
-.hub-menu[data-hidden='true']:not(:focus-within) {
-	transform: translateY(-100%);
-	pointer-events: none;
-	opacity: 0;
-}
 .hub-menu a[aria-current] {
 	text-decoration: underline;
 	text-underline-offset: 0.42em;
 }
-@media (prefers-reduced-motion: no-preference) {
-	.hub-menu {
-		transition:
-			transform 0.32s ease-out,
-			opacity 0.32s ease-out;
-	}
-}
 .hub-menu {
 	display: flex;
+	overflow-x: auto;
+	gap: 0.75rem;
 	justify-content: space-between;
 	align-items: center;
 	padding: 0 4%;
@@ -317,4 +309,88 @@ details p {
 	margin: 0.8rem 0;
 	padding: 1rem;
 	border-radius: 0.7rem;
+}
+.shell:has(.bottom-nav) {
+	padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+html:has(.bottom-nav) {
+	scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+.bottom-nav {
+	position: fixed;
+	inset: auto 0 0;
+	z-index: 30;
+	max-width: inherit;
+	margin-inline: auto;
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	background: white;
+	border-top: 1px solid #dde3ea;
+	padding-bottom: env(safe-area-inset-bottom);
+}
+.bottom-nav a {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 4rem;
+	gap: 0.25rem;
+	font-size: 0.78rem;
+	font-weight: 600;
+	color: #344054;
+}
+.bottom-nav a[aria-current],
+.save-place[aria-pressed='true'],
+.saved-empty a {
+	color: #155ad6;
+}
+.bottom-nav a[aria-current] svg {
+	stroke-width: 2.35;
+}
+.place-actions,
+.saved-row,
+.saved-row a,
+.save-place,
+.saved-empty {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+}
+.place-actions,
+.saved-row {
+	justify-content: space-between;
+}
+.save-place {
+	min-height: 44px;
+	white-space: nowrap;
+	cursor: pointer;
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+.save-place[aria-pressed='true'] svg {
+	fill: currentColor;
+}
+.saved-empty {
+	flex-direction: column;
+	text-align: center;
+	padding: 4rem 0;
+	color: #526174;
+}
+.saved-empty a {
+	padding: 0.8rem;
+	font-weight: 650;
+}
+.saved-row {
+	padding-block: 1rem;
+	border-bottom: 1px solid #e1e6ec;
+}
+.saved-row a {
+	font-weight: 650;
+	overflow-wrap: anywhere;
+}
+.saved-row img {
+	border-radius: 0.65rem;
+	object-fit: cover;
+	width: clamp(3.5rem, 17vw, 5.25rem);
+	aspect-ratio: 1.25;
 }

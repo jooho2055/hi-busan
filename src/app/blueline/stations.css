@@ -870,15 +870,30 @@
 	margin-top: 0.3rem;
 	color: #52686d;
 }
+.trip-option-with-time {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 9rem) auto;
+	gap: clamp(0.45rem, 2vw, 0.85rem);
+	min-height: 4.6rem;
+	padding-block: 0.7rem;
+	word-break: keep-all;
+	overflow-wrap: anywhere;
+}
 .trip-time {
 	text-align: end;
 	font-size: 0.82rem;
 	color: #45615e;
 }
-.trip-time b {
+.trip-time strong {
 	display: block;
 	font-size: 1.12rem;
 	color: #007257;
+	font-variant-numeric: tabular-nums;
+}
+.trip-time .trip-time-status {
+	color: #52686d;
+	font-size: 0.8rem;
+	font-weight: 600;
 }
 .trip-option:hover,
 .live-link:hover,

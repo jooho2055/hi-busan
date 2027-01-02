@@ -32,11 +32,18 @@ export const stationText = {
 		'选择路线',
 	),
 	nextBus: localized(
-		'At Jangsan',
-		'장산역 도착',
-		'萇山駅に到着',
-		'抵達萇山站',
-		'抵达萇山站',
+		'Bus arrival at Jangsan',
+		'장산역 버스 도착',
+		'萇山駅のバス到着',
+		'公車抵達萇山站',
+		'公交抵达苌山站',
+	),
+	walkDuration: localized(
+		'Walk to destination',
+		'목적지까지 도보',
+		'目的地までの徒歩時間',
+		'步行至目的地',
+		'步行至目的地',
 	),
 	boardWalk: localized(
 		'Walk to board',

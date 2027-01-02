@@ -1,10 +1,11 @@
 'use client';
 import dynamic from 'next/dynamic';
+import { useRouter } from 'next/navigation';
 import { BusArrivals, arrivalText } from './bus-arrivals';
 import { useStopLines } from './bus-stops';
 import { DeveloperMode } from './planner-mode';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Language } from '../../data/languages';
+import { suffix, type Language } from '../../data/languages';
 import {
 	stations,
 	starts,
@@ -30,8 +31,17 @@ const jangsanWalk: WalkRoute = {
 type Origin = { point: Point; index: number | null };
 type Result = { key: string; data?: WalkRoute; error?: 'error' | 'range' };
 type Screen = 'home' | 'start' | 'choices' | 'route' | 'live';
-export function StationPlanner({ lang, debug }: { lang: Language; debug: boolean }) {
-	const [screen, setScreen] = useState<Screen>('home');
+export function StationPlanner({
+	lang,
+	debug,
+	initialLive,
+}: {
+	lang: Language;
+	debug: boolean;
+	initialLive: boolean;
+}) {
+	const router = useRouter();
+	const [screen, setScreen] = useState<Screen>(initialLive ? 'live' : 'home');
 	const [busNumber, setBusNumber] = useState('2');
 	const mapOpen = screen === 'route' || screen === 'live';
 	const direct = screen === 'live';
@@ -179,6 +189,10 @@ export function StationPlanner({ lang, debug }: { lang: Language; debug: boolean
 		go('route');
 	}
 	function back() {
+		if (initialLive && direct) {
+			router.replace('/map' + suffix(lang));
+			return;
+		}
 		if (screen === 'route') {
 			setMode('walk');
 			go('choices');
@@ -324,7 +338,7 @@ export function StationPlanner({ lang, debug }: { lang: Language; debug: boolean
 										['2', '7'].map((number) => (
 											<button
 												key={number}
-												className='trip-option'
+												className='trip-option trip-option-with-time'
 												onClick={() => openRoute('bus', number)}
 											>
 												<span>
@@ -335,19 +349,21 @@ export function StationPlanner({ lang, debug }: { lang: Language; debug: boolean
 													</small>
 												</span>
 												<span className='trip-time'>
-													{arrival(number) ? (
-														<>
-															{t.nextBus[lang]}
-															<b>
-																{arrivalText(
+													<span>{t.nextBus[lang]}</span>
+													<strong
+														className={
+															arrival(number)
+																? ''
+																: 'trip-time-status'
+														}
+													>
+														{arrivals === null
+															? t.busLoading[lang]
+															: arrivalText(
 																	lang,
 																	arrival(number),
 																)}
-															</b>
-														</>
-													) : (
-														t.toCheongsapo[lang]
-													)}
+													</strong>
 												</span>
 												<span aria-hidden='true'>›</span>
 											</button>
@@ -365,16 +381,25 @@ export function StationPlanner({ lang, debug }: { lang: Language; debug: boolean
 										</button>
 									)}
 									<button
-										className='trip-option'
+										className='trip-option trip-option-with-time'
 										onClick={() => openRoute('walk')}
 									>
 										<b>{t.walk[lang]}</b>
 										<span className='trip-time'>
-											{route
-												? route.minutes + ' ' + t.min[lang]
-												: shown?.error
-													? t.retry[lang]
-													: t.loading[lang]}
+											<span>{t.walkDuration[lang]}</span>
+											<strong
+												className={
+													route ? '' : 'trip-time-status'
+												}
+											>
+												{route
+													? route.minutes +
+														(lang === 'en' ? ' ' : '') +
+														t.min[lang]
+													: shown?.error
+														? t.retry[lang]
+														: t.loading[lang]}
+											</strong>
 										</span>
 										<span aria-hidden='true'>›</span>
 									</button>
