@@ -4,7 +4,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { places } from '../../data/places';
 import { suffix, type Language } from '../../data/languages';
-import { navigation, NavIcon } from '../navigation';
+import { Icon } from '../ui-icon';
+import { navigation } from '../navigation';
 
 const key = 'hi-busan-saved-places';
 function read() {
@@ -25,7 +26,15 @@ function subscribe(update: () => void) {
 function useSaved() {
 	return useSyncExternalStore(subscribe, read, () => undefined);
 }
-export function SavePlace({ slug, lang }: { slug: string; lang: Language }) {
+export function SavePlace({
+	slug,
+	lang,
+	iconLabel,
+}: {
+	slug: string;
+	lang: Language;
+	iconLabel?: string;
+}) {
 	const saved = useSaved();
 	const [error, setError] = useState(false);
 	const selected = saved?.split(',').includes(slug) ?? false;
@@ -45,12 +54,15 @@ export function SavePlace({ slug, lang }: { slug: string; lang: Language }) {
 		<>
 			<button
 				className='save-place'
+				aria-label={
+					iconLabel ? `${navigation[lang][4]} · ${iconLabel}` : undefined
+				}
 				aria-pressed={selected}
 				disabled={saved == null}
 				onClick={toggle}
 			>
-				<NavIcon name='saved' />
-				{navigation[lang][selected ? 3 : 4]}
+				<Icon name='saved' />
+				{!iconLabel && navigation[lang][selected ? 3 : 4]}
 			</button>
 			{(error || saved === null) && <p role='alert'>{navigation[lang][6]}</p>}
 		</>
@@ -65,7 +77,7 @@ export function SavedPlaces({ lang }: { lang: Language }) {
 	if (!list.length)
 		return (
 			<div className='saved-empty'>
-				<NavIcon name='saved' />
+				<Icon name='saved' />
 				<p>{navigation[lang][5]}</p>
 				<Link href={'/places' + suffix(lang)}>{navigation[lang][1]} →</Link>
 			</div>

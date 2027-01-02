@@ -1,16 +1,11 @@
 'use client';
 import { LanguagePicker } from './language-picker';
+import { discoveryCopy } from '../data/discovery-copy';
 import { copy, suffix, type Language } from '../data/languages';
 import Link from 'next/link';
 import { BrandLogo } from './brand-logo';
 import { BottomNav, navigation } from './navigation';
-const menus = [
-	{ en: 'Places', ko: '장소', view: '' },
-	{ en: 'Food', ko: '음식', view: 'food' },
-	{ en: 'Itineraries', ko: '여행 코스', view: 'itineraries' },
-	{ en: 'Transit', ko: '교통', view: 'transit' },
-	{ en: 'Travel Tips', ko: '여행 팁', view: 'tips' },
-] as const;
+const menus = ['', 'food', 'cafes', 'itineraries', 'transit', 'tips'] as const;
 
 export function SiteHeader({
 	path,
@@ -35,19 +30,21 @@ export function SiteHeader({
 					<nav aria-label={navigation[lang][1]} className='hub-menu'>
 						{menus.map((menu) => (
 							<Link
-								key={menu.en}
+								key={menu}
 								aria-current={
-									menu.view === (view ?? '') ? 'location' : undefined
+									menu === (view ?? '') ? 'location' : undefined
 								}
 								href={{
 									pathname: '/places',
 									query: {
-										...(menu.view ? { view: menu.view } : {}),
+										...(menu ? { view: menu } : {}),
 										...(lang === 'en' ? {} : { lang }),
 									},
 								}}
 							>
-								{copy[lang][menu.view || 'places']}
+								{menu === 'cafes'
+									? discoveryCopy[lang].cafes
+									: copy[lang][menu || 'places']}
 							</Link>
 						))}
 					</nav>

@@ -1,0 +1,60 @@
+.welcome {
+	--scene: url('/places/gwangalli-portrait.webp');
+	min-height: 100svh;
+	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: max(1rem, env(safe-area-inset-top))
+		max(var(--gutter), env(safe-area-inset-right))
+		max(6svh, env(safe-area-inset-bottom))
+		max(var(--gutter), env(safe-area-inset-left));
+	background:
+		linear-gradient(180deg, transparent 61%, #07142340 80%, #07142355 100%),
+		var(--scene) center 60% / cover no-repeat,
+		linear-gradient(#b3d6fc, #26384a);
+}
+.welcome header {
+	padding: 0;
+	border: 0;
+	gap: 0.5rem;
+}
+.welcome .brand-logo {
+	width: clamp(6.5rem, 35vw, 12rem);
+	min-width: 0;
+	margin: 0;
+	margin-left: -1.6vw;
+	filter: brightness(1.12) saturate(1.4);
+	mix-blend-mode: multiply;
+}
+.welcome-copy {
+	padding: 2rem 0 0 0.75vw;
+	color: var(--surface);
+}
+.welcome-copy h1 {
+	font-size: clamp(1.875rem, min(8.5vw, 6svh), 3.5rem);
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: -0.04em;
+	margin: 0 0 0.6em;
+	text-shadow: 0 1px 8px #101a2e66;
+}
+.welcome-copy .action {
+	margin-left: -0.5vw;
+	min-width: clamp(12rem, 56vw, 16rem);
+	font-size: clamp(1rem, 4.2vw, 1.15rem);
+}
+@media (min-aspect-ratio: 1/1) {
+	.welcome {
+		--scene: url('/places/gwangalli-wide.webp');
+		padding-top: max(3svh, env(safe-area-inset-top));
+		padding-bottom: max(4.5svh, env(safe-area-inset-bottom));
+		background-position:
+			center,
+			center 80%,
+			center;
+	}
+	.welcome-copy h1 {
+		font-size: clamp(1.75rem, 5.5svh, 4rem);
+	}
+}

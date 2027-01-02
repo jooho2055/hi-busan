@@ -1,0 +1,70 @@
+:root {
+	--font-ui:
+		-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Segoe UI',
+		'Noto Sans KR', sans-serif;
+	--ink: #0a1424;
+	--accent: #006edb;
+	--surface: #fff;
+	--gutter: clamp(1rem, 5vw, 5rem);
+	--pill: 999px;
+	--control-height: 3rem;
+}
+
+.action,
+.language-picker {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	color: var(--ink);
+	cursor: pointer;
+}
+.action svg,
+.language-picker svg {
+	width: 1.2em;
+	height: 1.2em;
+	flex: none;
+}
+.action {
+	min-height: var(--control-height);
+	padding: 0.75rem 2rem;
+	border-radius: var(--pill);
+	font-weight: 700;
+	letter-spacing: -0.025em;
+	color: var(--surface);
+	background: var(--accent);
+}
+.action-light {
+	color: var(--ink);
+	background: var(--surface);
+	box-shadow: 0 2px 8px #07162629;
+}
+.action:active {
+	transform: translateY(1px);
+}
+.action:focus-visible,
+.language-picker:focus-within {
+	outline: 3px solid var(--accent);
+	outline-offset: 3px;
+	box-shadow: 0 0 0 3px var(--surface);
+}
+.language-picker {
+	position: relative;
+	min-height: 44px;
+	border-radius: 0.5rem;
+	font-size: clamp(0.875rem, 4vw, 1.0625rem);
+	font-weight: 600;
+	white-space: nowrap;
+}
+.language-picker svg:last-of-type {
+	width: 1em;
+	stroke-width: 2.5;
+}
+.language-picker select {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	cursor: pointer;
+}

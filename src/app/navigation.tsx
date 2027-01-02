@@ -1,3 +1,4 @@
+import { Icon } from './ui-icon';
 import Link from 'next/link';
 import { copy, suffix, type Language } from '../data/languages';
 
@@ -48,29 +49,6 @@ export const navigation = {
 		'无法使用浏览器存储空间。',
 	],
 } as const;
-const icons = {
-	home: 'M3 10 12 3l9 7v11h-6v-7H9v7H3Z',
-	explore: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6',
-	map: 'M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2ZM9 3v15m6-12v15',
-	saved: 'M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5Z',
-};
-export function NavIcon({ name }: { name: keyof typeof icons }) {
-	return (
-		<svg
-			width='23'
-			height='23'
-			viewBox='0 0 24 24'
-			fill='none'
-			stroke='currentColor'
-			strokeWidth='1.85'
-			strokeLinejoin='round'
-			strokeLinecap='round'
-			aria-hidden='true'
-		>
-			<path d={icons[name]} />
-		</svg>
-	);
-}
 export function BottomNav({ path, lang }: { path: string; lang: Language }) {
 	const tabs = [
 		['home', '/home'],
@@ -92,7 +70,7 @@ export function BottomNav({ path, lang }: { path: string; lang: Language }) {
 							: undefined
 					}
 				>
-					<NavIcon name={name} />
+					<Icon name={name} />
 					{navigation[lang][i]}
 				</Link>
 			))}

@@ -3,12 +3,16 @@ import { redirect } from 'next/navigation';
 import { LanguagePicker } from './language-picker';
 import { readLanguage, copy, suffix } from '../data/languages';
 import { BrandLogo } from './brand-logo';
+import { Icon } from './ui-icon';
+import './welcome.css';
 
 export default async function Welcome({ searchParams }: PageProps<'/'>) {
-	const lang = readLanguage((await searchParams).lang);
+	const params = await searchParams;
+	const lang = readLanguage(params.lang);
 	const t = copy[lang];
 	const home = '/home' + suffix(lang);
-	if ((await cookies()).has('hi-busan-visited')) redirect(home);
+	const preview = process.env.NODE_ENV === 'development' && params.welcome === '1';
+	if (!preview && (await cookies()).has('hi-busan-visited')) redirect(home);
 
 	async function explore() {
 		'use server';
@@ -24,21 +28,18 @@ export default async function Welcome({ searchParams }: PageProps<'/'>) {
 	return (
 		<main className='welcome' lang={lang}>
 			<header>
-				<span className='brand'>
-					<BrandLogo />
-				</span>
+				<BrandLogo />
 				<LanguagePicker lang={lang} />
 			</header>
 			<div className='welcome-copy'>
-				<p>{t.country}</p>
 				<h1>
 					{t.welcome}
 					<br />
 					{t.welcomeEnd}
 				</h1>
 				<form action={explore}>
-					<button type='submit'>
-						{t.explore} <span aria-hidden='true'>→</span>
+					<button className='action action-light' type='submit'>
+						{t.explore} <Icon name='arrow' />
 					</button>
 				</form>
 			</div>
