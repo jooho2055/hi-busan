@@ -1,21 +1,18 @@
-'use client';
-import { LanguagePicker } from './language-picker';
-import { discoveryCopy } from '../data/discovery-copy';
-import { copy, suffix, type Language } from '../data/languages';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { suffix, type Language } from '../data/languages';
 import { BrandLogo } from './brand-logo';
-import { BottomNav, navigation } from './navigation';
-const menus = ['', 'food', 'cafes', 'itineraries', 'transit', 'tips'] as const;
+import { LanguagePicker } from './language-picker';
+import { BottomNav } from './navigation';
 
 export function SiteHeader({
 	path,
 	lang,
-	view,
+	children,
 }: {
 	path: string;
 	lang: Language;
-	view?: string;
-	area?: string;
+	children?: ReactNode;
 }) {
 	return (
 		<>
@@ -26,29 +23,7 @@ export function SiteHeader({
 					</Link>
 					<LanguagePicker lang={lang} />
 				</header>
-				{path === '/places' && (
-					<nav aria-label={navigation[lang][1]} className='hub-menu'>
-						{menus.map((menu) => (
-							<Link
-								key={menu}
-								aria-current={
-									menu === (view ?? '') ? 'location' : undefined
-								}
-								href={{
-									pathname: '/places',
-									query: {
-										...(menu ? { view: menu } : {}),
-										...(lang === 'en' ? {} : { lang }),
-									},
-								}}
-							>
-								{menu === 'cafes'
-									? discoveryCopy[lang].cafes
-									: copy[lang][menu || 'places']}
-							</Link>
-						))}
-					</nav>
-				)}
+				{children}
 			</div>
 			<BottomNav path={path} lang={lang} />
 		</>

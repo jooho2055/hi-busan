@@ -1,0 +1,129 @@
+html:has(.explore-page) {
+	scrollbar-gutter: stable;
+}
+
+.explore-page {
+	color: var(--ink);
+}
+.explore-page .site-header {
+	background: var(--surface);
+}
+.explore-page .site-header header {
+	padding: max(0.65rem, env(safe-area-inset-top)) 4% 0.4rem;
+}
+.explore-page .brand-logo {
+	width: clamp(7.25rem, 32vw, 10rem);
+}
+.explore-tabs {
+	display: flex;
+	justify-content: space-between;
+	gap: clamp(0.125rem, 1vw, 0.85rem);
+	margin-inline: 4%;
+	border-bottom: 1px solid #dce2e9;
+}
+.explore-tabs a {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: grid;
+	place-items: center;
+	padding: 0.65rem 0.25rem 0.55rem;
+	border-bottom: 3px solid transparent;
+	text-align: center;
+	color: #515c6d;
+	overflow-wrap: anywhere;
+	font-size: clamp(0.75rem, 3.4vw, 1rem);
+	font-weight: 650;
+}
+.explore-tabs [aria-current='page'] {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+.explore-content {
+	padding: 1rem 4% 0;
+	overflow-wrap: anywhere;
+}
+.explore-content > h1 {
+	margin-bottom: 1rem;
+}
+.explore-outing {
+	margin: 0 0 1rem;
+	font-size: clamp(1.1rem, 4.25vw, 1.45rem);
+}
+.explore-list {
+	display: grid;
+	gap: clamp(1rem, 4vw, 1.5rem);
+}
+.explore-card {
+	display: block;
+}
+.explore-card img,
+.explore-food img {
+	display: block;
+	width: 100%;
+	object-fit: cover;
+	aspect-ratio: 1.86;
+	border-radius: 0.9rem;
+}
+.explore-caption {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	padding: 0.4rem 0.4rem 0;
+}
+.explore-caption h2 {
+	font-size: clamp(1.12rem, 4.8vw, 1.55rem);
+	margin: 0;
+}
+.explore-caption p,
+.explore-card > p,
+.explore-tip p {
+	color: #515c6d;
+}
+.explore-card > p {
+	padding: 0.25rem 0.4rem 0;
+}
+.explore-caption svg,
+.explore-transit svg {
+	flex-shrink: 0;
+}
+.explore-food {
+	margin-top: 1rem;
+}
+.explore-food figcaption {
+	font-weight: 650;
+	padding: 0.35rem 0.4rem 0;
+}
+.explore-transit {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	padding: 0.7rem 0.85rem;
+	border-radius: 0.85rem;
+	background: #e0efff;
+	color: #0758a7;
+	font-weight: 700;
+	margin-bottom: 1rem;
+}
+.explore-transit span {
+	flex: 1;
+}
+.explore-tip {
+	display: grid;
+	justify-items: center;
+	gap: 0.75rem;
+	text-align: center;
+	padding: clamp(2rem, 11vw, 5rem) 0.5rem;
+}
+.explore-tip svg {
+	width: 6rem;
+	height: auto;
+	color: #142f48;
+	stroke-width: 1.1;
+}
+.explore-tip h2 {
+	margin: 0;
+}
+.explore-tip p {
+	max-width: 25rem;
+}

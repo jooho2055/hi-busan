@@ -11,7 +11,7 @@ export default async function BluelinePage({ searchParams }: PageProps<'/bluelin
 	const debug = process.env.NODE_ENV === 'development' && params.debug === '1';
 	return (
 		<main className='shell station-shell' lang={lang}>
-			<SiteHeader path='/blueline' view='transit' lang={lang} />
+			<SiteHeader path='/blueline' lang={lang} />
 			<StationPlanner
 				key={liveMap ? 'live' : 'planner'}
 				initialLive={liveMap}
