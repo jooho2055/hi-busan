@@ -6,6 +6,74 @@ function localized(en: string, ko: string, ja: string, tw: string, cn: string) {
 	return { en, ko, ja, 'zh-TW': tw, 'zh-CN': cn } satisfies Record<Language, string>;
 }
 export const stationText = {
+	close: localized('Stop following', '추적 종료', '追跡を終了', '停止追蹤', '停止跟踪'),
+	directions: localized('Directions', '길찾기', '行き方', '路線規劃', '路线规划'),
+	liveMap: localized(
+		'Live bus map',
+		'실시간 버스 지도',
+		'リアルタイムバスマップ',
+		'即時公車地圖',
+		'实时公交地图',
+	),
+	back: localized('Back', '뒤로', '戻る', '返回', '返回'),
+	from: localized(
+		'Where are you starting?',
+		'어디에서 출발하세요?',
+		'どこから出発しますか？',
+		'從哪裡出發？',
+		'从哪里出发？',
+	),
+	change: localized('Change', '변경', '変更', '變更', '更改'),
+	choose: localized(
+		'Choose a route',
+		'경로 선택',
+		'ルートを選択',
+		'選擇路線',
+		'选择路线',
+	),
+	nextBus: localized(
+		'At Jangsan',
+		'장산역 도착',
+		'萇山駅に到着',
+		'抵達萇山站',
+		'抵达萇山站',
+	),
+	boardWalk: localized(
+		'Walk to board',
+		'승차장까지 도보',
+		'乗り場まで徒歩',
+		'步行至乘車處',
+		'步行至乘车处',
+	),
+	liveEmpty: localized(
+		'No recent bus locations',
+		'최근 버스 위치가 없어요',
+		'最新の位置情報がありません',
+		'暫無近期公車位置',
+		'暂无近期公交位置',
+	),
+	liveLate: localized(
+		'Locations may be out of date',
+		'위치 정보가 늦게 들어오고 있어요',
+		'位置情報が遅れています',
+		'位置資訊可能延遲',
+		'位置信息可能延迟',
+	),
+	liveError: localized(
+		'Bus locations unavailable',
+		'버스 위치를 불러올 수 없어요',
+		'バスの位置を取得できません',
+		'無法取得公車位置',
+		'无法获取公交位置',
+	),
+	stationIntro: localized(
+		'Ride from Jangsan Station to the Blueline Park stop.',
+		'장산역에서 마을버스를 타고 블루라인파크 정류장에서 내려요.',
+		'萇山駅からマウルバスでブルーラインパーク下車。',
+		'從萇山站搭社區公車至藍線公園站。',
+		'从苌山站乘社区巴士至蓝线公园站。',
+	),
+
 	stopList: localized('Bus stops', '버스 정류장', 'バス停', '公車站', '公交站'),
 	toHaeundae: localized(
 		'To Haeundae Station',
@@ -31,7 +99,13 @@ export const stationText = {
 		'最後 GPS 位置',
 		'上次 GPS 位置',
 	),
-	busBadge: localized('Haeundae 2', '해운대구2', '海雲台区2', '海雲臺區2', '海云台区2'),
+	busBadge: localized(
+		'Haeundae {number}',
+		'해운대구{number}',
+		'海雲台区{number}',
+		'海雲臺區{number}',
+		'海云台区{number}',
+	),
 	busOverview: localized(
 		'Full route',
 		'노선 전체 보기',
@@ -47,11 +121,11 @@ export const stationText = {
 		'线路示意',
 	),
 	busLine: localized(
-		'Haeundae 2 · Both directions',
-		'해운대구2번 · 양방향',
-		'海雲台区2番 · 両方向',
-		'海雲臺區2號 · 雙向',
-		'海云台区2路 · 双向',
+		'Haeundae {number} · Both directions',
+		'해운대구{number}번 · 양방향',
+		'海雲台区{number}番 · 両方向',
+		'海雲臺區{number}號 · 雙向',
+		'海云台区{number}路 · 双向',
 	),
 	busLoading: localized(
 		'Finding buses…',

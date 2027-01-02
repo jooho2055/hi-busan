@@ -392,3 +392,16 @@ export const stopVertices = [
 	160, 181, 192, 198, 205, 210, 226, 251, 262, 269, 276, 279, 284, 288, 291, 294, 296,
 	302, 306, 312, 322, 324, 327, 332, 337, 340, 360, 373, 377,
 ];
+
+// Inclusive vertex ranges where the two directions share a road centreline.
+// Keep the roundabout, Mipo junctions and Haeundae Station loop on their own roads.
+export const sharedRoads = [
+	[0, 27],
+	[34, 123],
+	[129, 130],
+	[142, 174],
+	[212, 244],
+	[249, 250],
+	[252, 342],
+	[349, 377],
+] as const;

@@ -648,3 +648,309 @@
 	margin-top: 7px;
 	line-height: 1.6;
 }
+
+.station-map .bus-route-arrow {
+	background: white;
+	clip-path: polygon(50% 0, 100% 100%, 50% 74%, 0 100%);
+	pointer-events: none;
+}
+
+.stop-actions,
+.stop-lines li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px 10px;
+	flex-wrap: wrap;
+}
+.stop-actions button {
+	color: #006354;
+	min-height: 38px;
+	cursor: pointer;
+	font-weight: 700;
+}
+.stop-actions button:last-child {
+	font-size: 20px;
+	width: 34px;
+}
+.stop-actions strong {
+	margin-right: auto;
+}
+.stop-lines {
+	background: #f0f7f5;
+	padding: 10px 12px;
+	border-radius: 12px;
+	margin-top: 8px;
+}
+.stop-lines ul {
+	margin: 4px 0 0;
+	padding: 0;
+}
+.stop-lines li {
+	padding: 6px 0;
+	border-top: 1px solid #d5e6e1;
+}
+.stop-lines li:has(button) {
+	padding: 0;
+}
+.stop-lines button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 44px;
+	text-align: start;
+	cursor: pointer;
+}
+.stop-lines button b {
+	margin-inline-end: auto;
+	color: #006354;
+	white-space: nowrap;
+}
+.stop-lines button span[aria-hidden] {
+	font-size: 1.3rem;
+	color: #006354;
+}
+.stop-lines button[aria-pressed='true'] b {
+	background: #00765d;
+	color: white;
+	border-radius: 6px;
+	padding: 2px 6px;
+}
+.stop-lines span {
+	font-variant-numeric: tabular-nums;
+}
+
+.trip-intro {
+	display: grid;
+	align-items: stretch;
+}
+.trip-intro .station-hero {
+	min-height: clamp(12rem, 29svh, 22rem);
+	background-position: center;
+}
+.trip-card {
+	position: relative;
+	margin: -1.2rem 0.85rem 1.5rem;
+	padding: clamp(1.15rem, 4vw, 2rem);
+	border-radius: 1.45rem;
+	background: white;
+	box-shadow: 0 6px 28px #142f3610;
+	border: 1px solid #e5e8e2;
+}
+.trip-card h2,
+.trip-bar h1 {
+	font-weight: 750;
+	font-size: clamp(1.24rem, 3vw, 1.55rem);
+	letter-spacing: -0.035em;
+}
+.trip-card .station-tabs,
+.line-picker {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	padding: 4px;
+	gap: 4px;
+	border: none;
+	border-radius: 1rem;
+	background: #edf3f1;
+}
+.trip-card .station-tabs {
+	margin-top: 1rem;
+}
+.trip-guide {
+	word-break: keep-all;
+	overflow-wrap: anywhere;
+	padding: 1.2rem 0.2rem 1.45rem;
+	color: #3b5656;
+	line-height: 1.65;
+	font-size: 0.96rem;
+}
+.trip-guide b {
+	color: #173d40;
+}
+.trip-card .location-button {
+	min-height: 54px;
+}
+.live-link {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 0.7rem;
+	color: #006354;
+	font-weight: 700;
+	border: 1px solid #bad4cc;
+	border-radius: 0.8rem;
+	margin: 0.75rem 0;
+	min-height: 50px;
+	cursor: pointer;
+}
+.live-signal {
+	height: 0.55rem;
+	width: 0.55rem;
+	border-radius: 50%;
+	background: #008467;
+	box-shadow: 0 0 0 4px #def4e9;
+}
+.operator-link {
+	display: block;
+	text-align: center;
+	padding: 0.55rem 0;
+	font-size: 0.82rem;
+	color: #506763;
+}
+.trip-options {
+	max-width: 38rem;
+	margin: 0.5rem auto;
+	padding: clamp(1.1rem, 4vw, 2rem);
+}
+.trip-options h2 {
+	margin-bottom: 1.1rem;
+}
+.trip-options h3 {
+	margin: 1.65rem 0 0.5rem;
+	color: #496663;
+	font-size: 0.86rem;
+	font-weight: 650;
+}
+.trip-options .route-note {
+	margin-top: 0.65rem;
+}
+.trip-bar {
+	display: flex;
+	align-items: center;
+	padding: 0.5rem 3%;
+	gap: 0.8rem;
+}
+.trip-bar button {
+	font-size: 1.5rem;
+	background: white;
+	border: 1px solid #dde6e0;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	cursor: pointer;
+}
+.trip-option,
+.trip-summary {
+	display: flex;
+	align-items: center;
+	text-align: start;
+	gap: 0.75rem;
+	width: 100%;
+	padding: 1rem 0.25rem;
+	border-top: 1px solid #e2eae6;
+	line-height: 1.45;
+}
+.trip-summary {
+	border: none;
+	padding-top: 0;
+	color: #355454;
+}
+.trip-summary button {
+	cursor: pointer;
+	color: #006354;
+	font-weight: 650;
+	white-space: nowrap;
+}
+.trip-option {
+	cursor: pointer;
+	min-height: 64px;
+}
+.trip-option > :first-child,
+.trip-summary b {
+	margin-inline-end: auto;
+}
+.trip-option > :last-child {
+	color: #42766a;
+	font-size: 1.3rem;
+}
+.trip-option small {
+	display: block;
+	margin-top: 0.3rem;
+	color: #52686d;
+}
+.trip-time {
+	text-align: end;
+	font-size: 0.82rem;
+	color: #45615e;
+}
+.trip-time b {
+	display: block;
+	font-size: 1.12rem;
+	color: #007257;
+}
+.trip-option:hover,
+.live-link:hover,
+.line-picker button:hover {
+	background: #f2f8f6;
+}
+.line-picker button {
+	color: #28514c;
+	padding: 0.5rem 0.1rem;
+	font-size: 0.87rem;
+	font-weight: 700;
+	min-height: 42px;
+	border-radius: 0.8rem;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+.line-picker button[aria-pressed='true'] {
+	background: #006d59;
+	color: white;
+}
+.live-buses > p {
+	font-size: 0.82rem;
+	color: #52686d;
+	margin: 0.55rem 0.3rem 0;
+}
+.station-workspace {
+	margin: 0;
+	padding-top: 0;
+}
+.station-workspace.live-only {
+	grid-template-columns: minmax(0, 1fr);
+}
+.station-workspace .station-map {
+	height: clamp(18rem, 48svh, 36rem);
+}
+.live-only .station-map {
+	height: clamp(18rem, calc(100svh - 19rem), 46rem);
+}
+.station-workspace .routing-credit {
+	grid-column: 1/-1;
+	margin: 0;
+}
+.station-workspace .station-panel h2 {
+	margin-bottom: 0.45rem;
+}
+.trip-bar + .trip-options {
+	width: min(94%, 38rem);
+}
+@media (min-width: 780px) {
+	.trip-intro {
+		margin: clamp(1.2rem, 4vw, 3rem) 3%;
+		grid-template-columns: 1.15fr 1fr;
+		border-radius: 1.5rem;
+		overflow: hidden;
+		box-shadow: 0 8px 32px #173e4210;
+	}
+	.trip-intro .station-hero {
+		padding: 2.3rem;
+	}
+	.trip-intro .station-hero h1 {
+		font-size: clamp(2.2rem, 4vw, 3.3rem);
+	}
+	.trip-intro .trip-card {
+		margin: 0;
+		border: 0;
+		border-radius: 0;
+		padding: clamp(1.6rem, 3vw, 3rem);
+	}
+	.station-workspace .station-map {
+		height: clamp(23rem, 56svh, 40rem);
+	}
+	.live-only .station-map {
+		height: clamp(24rem, calc(100svh - 20rem), 46rem);
+	}
+}

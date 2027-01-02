@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeRoute, updateTrack } from '../src/app/blueline/bus-motion.ts';
 import { jangsanBoarding, villageStops } from '../src/data/haeundae-2-stops.ts';
-import { haeundaeTwo, stopVertices } from '../src/data/haeundae-2.ts';
+import { haeundaeTwo, sharedRoads, stopVertices } from '../src/data/haeundae-2.ts';
 
 const start = [35.16, 129.16];
 const corner = [35.161, 129.16];
@@ -215,4 +215,40 @@ test('one departure fix allows a short roll without coasting away during silence
 	assert.ok(pullingOut.at(34000).offset <= 159.001);
 	const continuing = updateTrack(route, pullingOut, gps(160, 9, 2), 9500);
 	assert.ok(continuing.at(16000).offset > 180);
+});
+
+test('display lanes follow right-hand traffic through bends and join one-way roads without reversing', () => {
+	const road = makeRoute(haeundaeTwo, stopVertices, villageStops);
+	for (const zoom of [13, 14, 15, 16, 17, 18, 19, 20, 21]) {
+		const lane = road.display(zoom, sharedRoads);
+		assert.ok(lane.arrows.length > 0);
+		assert.deepEqual(lane.points[198], haeundaeTwo[198]);
+		let sequence = 1;
+		for (let i = 1; i < haeundaeTwo.length; i++) {
+			if (i === stopVertices[sequence]) sequence++;
+			const a = haeundaeTwo[i - 1],
+				b = haeundaeTwo[i];
+			const p = lane.points[i - 1],
+				q = lane.points[i];
+			const forward =
+				(b[0] - a[0]) * (q[0] - p[0]) * 111 ** 2 +
+				(b[1] - a[1]) * (q[1] - p[1]) * 91 ** 2;
+			assert.ok(forward > 0, 'reverse at ' + i + ' zoom ' + zoom);
+			const offset = road.locate({ point: b, stopIndex: sequence });
+			const pin = lane.position(offset);
+			assert.ok(Math.hypot(pin[0] - q[0], pin[1] - q[1]) < 1e-8, 'marker at ' + i);
+		}
+		// Shared vertices near Songnim Mart and the bend by Geomijul Park.
+		for (const [i, j] of [
+			[92, 282],
+			[43, 333],
+		]) {
+			const a = haeundaeTwo[i],
+				b = haeundaeTwo[i + 1];
+			const right = (p) =>
+				(b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
+			assert.ok(right(lane.points[i]) > 0);
+			assert.ok(right(lane.points[j]) < 0);
+		}
+	}
 });

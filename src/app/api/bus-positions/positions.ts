@@ -5,7 +5,7 @@ export type Bus = { vehicle: string; point: Point; reported: number; stopIndex?:
 const parser = new XMLParser({ parseTagValue: false, processEntities: false });
 const day = 86400000;
 
-export function readPositions(xml: string, now: number) {
+export function readPositions(xml: string, now: number, stopCount = 50) {
 	const data = parser.parse(xml, true)?.response;
 	const items = data?.body?.items;
 	if (data?.header?.resultCode !== '00' || items == null)
@@ -32,7 +32,8 @@ export function readPositions(xml: string, now: number) {
 			continue;
 		const bus: Bus = { vehicle, point: [lat, lng], reported };
 		const index = Number(row.bstopidx);
-		if (Number.isInteger(index) && index > 0 && index <= 50) bus.stopIndex = index;
+		if (Number.isInteger(index) && index > 0 && index <= stopCount)
+			bus.stopIndex = index;
 		buses.set(vehicle, bus);
 	}
 	return [...buses.values()].sort((a, b) => a.vehicle.localeCompare(b.vehicle));

@@ -18,9 +18,9 @@ export function makeRoute(line: Point[], stops: number[], boarding?: { point: Po
 	for (let i = 1; i < line.length; i++)
 		metres.push(metres[i - 1] + distance(line[i - 1], line[i]));
 	const end = metres[metres.length - 1];
-	function at(offset: number) {
-		if (offset <= 0) return line[0];
-		if (offset >= end) return line[line.length - 1];
+	function at(offset: number, points = line) {
+		if (offset <= 0) return points[0];
+		if (offset >= end) return points[points.length - 1];
 		let low = 0,
 			high = line.length - 1;
 		while (high - low > 1) {
@@ -29,8 +29,8 @@ export function makeRoute(line: Point[], stops: number[], boarding?: { point: Po
 			else high = mid;
 		}
 		return between(
-			line[low],
-			line[high],
+			points[low],
+			points[high],
 			(offset - metres[low]) / (metres[high] - metres[low]),
 		);
 	}
@@ -82,9 +82,9 @@ export function makeRoute(line: Point[], stops: number[], boarding?: { point: Po
 		};
 	}
 	// Clockwise from north. Average the tangent around a bend to avoid flicker.
-	function bearing(offset: number) {
-		const a = at(offset - 10),
-			b = at(offset + 10);
+	function bearing(offset: number, points = line) {
+		const a = at(offset - 10, points),
+			b = at(offset + 10, points);
 		return Math.atan2((b[1] - a[1]) * east, (b[0] - a[0]) * north);
 	}
 	function bends(from: number, to: number) {
@@ -93,7 +93,57 @@ export function makeRoute(line: Point[], stops: number[], boarding?: { point: Po
 			if (Math.cos(bearing(s) - initial) < 0.82) return true;
 		return false;
 	}
-	return { at, locate, end, platformAt, bearing, bends };
+	// Keep GPS matching and timing in the original distance coordinates. Both
+	// the polyline and every frame use the same shifted vertices at each zoom.
+	function display(zoom: number, shared: readonly (readonly [number, number])[]) {
+		// Approximate Web Mercator ground resolution at Busan's latitude.
+		const resolution = 128000 / 2 ** zoom;
+		const width = zoom >= 17 ? 7 : zoom >= 15 ? 5 : 3;
+		const shift = Math.min(36, Math.max(3, resolution * (width / 2 + 2.5)));
+		const points = line.slice();
+		for (const [first, last] of shared) {
+			for (let i = first; i <= last; i++) {
+				// Average the tangent over a longer distance at overview scale.
+				const radius = Math.max(6, shift * 2);
+				const a = at(Math.max(metres[first], metres[i] - radius));
+				const b = at(Math.min(metres[last], metres[i] + radius));
+				const length = distance(a, b);
+				if (!length) continue;
+				const dx = ((b[1] - a[1]) * east) / length;
+				const dy = ((b[0] - a[0]) * north) / length;
+				// Taper into the unshifted branches without reversing short segments.
+				const before = metres[first - 1] ?? -Infinity;
+				const after = metres[last + 1] ?? Infinity;
+				const lateral = Math.min(
+					shift,
+					(metres[i] - before) * 0.6,
+					(after - metres[i]) * 0.6,
+				);
+				points[i] = [
+					line[i][0] - (dx * lateral) / north,
+					line[i][1] + (dy * lateral) / east,
+				];
+			}
+		}
+		const position = (offset: number) => at(offset, points);
+		const arrows = [];
+		const spacing = 76 * resolution;
+		for (let offset = spacing / 2; offset < end; offset += spacing) {
+			const a = position(offset - 5 * resolution);
+			const b = position(offset + 5 * resolution);
+			if (distance(a, b) < 7 * resolution) continue;
+			const angle = Math.atan2((b[1] - a[1]) * east, (b[0] - a[0]) * north);
+			arrows.push({ point: position(offset), angle });
+		}
+		return {
+			points,
+			position,
+			arrows,
+			width,
+			bearing: (offset: number) => bearing(offset, points),
+		};
+	}
+	return { at, locate, end, platformAt, bearing, bends, display };
 }
 
 type Route = ReturnType<typeof makeRoute>;

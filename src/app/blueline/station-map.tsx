@@ -5,11 +5,14 @@ import Script from 'next/script';
 import { useEffect, useState } from 'react';
 import type { Language } from '../../data/languages';
 import type { Point, Station, WalkRoute } from '../../data/stations';
+import { stationText as t } from '../../data/stations';
 import NaverMap from './naver-map';
 
 export type StationMapProps = {
 	lang: Language;
 	showBuses: boolean;
+	busNumber: string;
+	onBusChange: (number: string) => void;
 	station: Station;
 	onSelect: (station: Station) => void;
 	route: WalkRoute | null;
@@ -45,7 +48,15 @@ export default function StationMap(props: StationMapProps) {
 		};
 	}, [status]);
 
-	if (!clientId || status === 'failed') return <LeafletMap {...props} />;
+	if (!clientId || status === 'failed')
+		return (
+			<>
+				{props.showBuses && (
+					<p className='station-notice'>{t.liveError[props.lang]}</p>
+				)}
+				<LeafletMap {...props} />
+			</>
+		);
 
 	return (
 		<>

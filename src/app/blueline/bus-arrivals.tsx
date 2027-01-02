@@ -98,6 +98,17 @@ const labels = {
 	],
 };
 
+export function arrivalText(lang: Language, arrival?: Arrival) {
+	const [unit, , waiting, ended] = info[lang];
+	const [, , , , empty, , soon] = labels[lang];
+	if (!arrival) return empty;
+	if (arrival.state === 'waiting') return waiting;
+	if (arrival.state === 'ended') return ended;
+	if (arrival.state === 'soon' || arrival.minutes === 0 || arrival.stopsAway === 0)
+		return soon;
+	return arrival.minutes + unit;
+}
+
 export function BusArrivals({ lang }: { lang: Language }) {
 	const [unit, car, waiting, ended] = info[lang];
 	const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
